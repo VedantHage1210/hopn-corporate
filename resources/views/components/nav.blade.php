@@ -3,6 +3,11 @@
     $activeLang = $lang;
 
     try {
+        $navEvents = \App\Models\Event::where('is_published', true)->orderBy('date')->limit(8)->get();
+    } catch (\Throwable $e) {
+        $navEvents = collect();
+    }
+    try {
         $navPlatformApps = \App\Models\PlatformApp::visible()->orderBy('sort_order')->get();
     } catch (\Throwable $e) {
         $navPlatformApps = collect();
@@ -30,6 +35,15 @@
         'href' => route('apps.show', ['lang' => $lang, 'slug' => $a->slug]),
     ])->values()->all();
     $appsItems[] = ['en'=>'All apps', 'de'=>'Alle Apps', 'ar'=>'كل التطبيقات', 'route'=>'apps.index'];
+
+    // Events dropdown = event names, each opening its own detail page, then the full list.
+    $eventsItems = $navEvents->map(fn ($e) => [
+        'en'   => $e->title,
+        'de'   => $e->title_de ?: $e->title,
+        'ar'   => $e->title_ar ?: $e->title,
+        'href' => route('events.show', ['lang' => $lang, 'event' => $e->url_key]),
+    ])->values()->all();
+    $eventsItems[] = ['en'=>'All events', 'de'=>'Alle Veranstaltungen', 'ar'=>'كل الفعاليات', 'route'=>'events.index'];
 
     $groups = [
         [
@@ -66,10 +80,7 @@
         [
             'key'=>'events',
             'label_en'=>'Events', 'label_de'=>'Veranstaltungen', 'label_ar'=>'الفعاليات',
-            'items'=>[
-                ['en'=>'Events',            'de'=>'Veranstaltungen',    'ar'=>'الفعاليات',         'route'=>'events.index'],
-                ['en'=>'Partners',          'de'=>'Partner',            'ar'=>'الشركاء',           'route'=>'partners.index'],
-            ],
+            'items'=>$eventsItems,
         ],
         [
             'key'=>'company',
@@ -154,7 +165,7 @@
       {{-- Logo --}}
 <a href="{{ route('home', ['lang'=>$lang]) }}"
    style="display:flex; align-items:center; gap:10px; text-decoration:none; flex-shrink:0;">
-    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display:block; flex-shrink:0;">
+    <svg class="hopn-logo-spin" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display:block; flex-shrink:0;">
         <path d="M20 5 L34.5 33 L5.5 33 Z" fill="none" stroke="#245B78" stroke-width="3" stroke-linejoin="round"/>
         <circle cx="20" cy="5" r="3.6" fill="#245B78"/>
         <circle cx="5.5" cy="33" r="3.6" fill="#245B78"/>
@@ -205,7 +216,7 @@
             </div>
 
             <button id="hopn-theme-toggle" type="button" class="hopn-theme-toggle inline-flex"
-                    aria-label="Switch to dark theme" title="Toggle theme">
+                    aria-label="Switch to light theme" title="Toggle theme">
                 <svg class="theme-sun" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3l1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3l1.42-1.42"/></svg>
                 <svg class="theme-moon" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.5 14.8A8.5 8.5 0 0 1 9.2 3.5 8.5 8.5 0 1 0 20.5 14.8Z"/></svg>
             </button>

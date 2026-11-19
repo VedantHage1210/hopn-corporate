@@ -2,7 +2,7 @@
     $lang        = request()->route('lang', app()->getLocale());
     $pageTitle   = isset($title) ? $title . ' | HOPn' : 'HOPn — European Innovation Ecosystem';
     $pageDesc    = $description ?? 'HOPn is a European innovation ecosystem connecting business, education, research, startups, and investors through AI, data, robotics, and digital twins.';
-    $pageImage   = $ogImage ?? asset('images/og-default.png');
+    $pageImage   = $ogImage ?? asset('images/og-default.png') . '?v=2';
     $pageUrl     = url()->current();
     $siteName    = 'HOPn';
 
@@ -39,6 +39,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ $pageUrl }}">
 <meta property="og:image" content="{{ $pageImage }}">
+@if(!isset($ogImage))
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HOPn - Research. Engineering. Implementation.">
+@endif
 <meta property="og:site_name" content="{{ $siteName }}">
 <meta property="og:locale" content="{{ $lang === 'de' ? 'de_DE' : ($lang === 'ar' ? 'ar_SA' : 'en_US') }}">
 

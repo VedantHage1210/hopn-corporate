@@ -14,6 +14,9 @@
     <style>* { font-family: 'Inter', sans-serif !important; }</style>
     @endif
     <style>
+        .hopn-logo-spin { transform-origin:50% 50%; animation:hopn-logo-spin 6.4s linear infinite; }
+        @keyframes hopn-logo-spin { from { transform:perspective(260px) rotateY(0deg); } to { transform:perspective(260px) rotateY(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .hopn-logo-spin { animation:none; } }
         body { margin:0; background:#030712; color:white; }
         .container { max-width:1200px; margin:0 auto; padding:0 24px; }
     </style>
@@ -32,7 +35,12 @@
 
             {{-- HOPn Logo --}}
             <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:32px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:#245B78; display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:white;">H</div>
+                <svg class="hopn-logo-spin" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" focusable="false" style="display:block; flex-shrink:0;">
+                    <path d="M20 5 L34.5 33 L5.5 33 Z" fill="none" stroke="#8FB8CC" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="20" cy="5" r="3.6" fill="#8FB8CC"/>
+                    <circle cx="5.5" cy="33" r="3.6" fill="#8FB8CC"/>
+                    <circle cx="34.5" cy="33" r="3.6" fill="#8FB8CC"/>
+                </svg>
                 <span style="font-size:22px; font-weight:700; color:white;">HOPn</span>
             </div>
 

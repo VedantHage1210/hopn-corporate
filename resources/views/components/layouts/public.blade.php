@@ -7,7 +7,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script>
         (function () {
-            var theme = localStorage.getItem('hopn_theme') || 'light';
+            var theme = 'dark'; /* dark by default; the visitor's own choice (sun/moon button) is remembered */
+            try { theme = localStorage.getItem('hopn_theme') || 'dark'; } catch (e) {}
             document.documentElement.setAttribute('data-theme', theme);
         }());
     </script>
@@ -343,6 +344,11 @@
         main button[style*="background:#4F6EF7"] { background:#245B78 !important; background-image:none !important; color:#FFFFFF !important; }
         html[data-theme="light"] main [style*=" color:#64748B"], html[data-theme="light"] main [style^="color:#64748B"] { color:#526170 !important; }
 
+        /* Logo symbol turns around its vertical axis (header + footer on every page); the HOPn wordmark stays still. */
+        .hopn-logo-spin { transform-origin:50% 50%; animation:hopn-logo-spin 6.4s linear infinite; will-change:transform; }
+        @keyframes hopn-logo-spin { from { transform:perspective(260px) rotateY(0deg); } to { transform:perspective(260px) rotateY(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .hopn-logo-spin { animation:none; } }
+
         /* Footer links: the generic accent hover turns text white, which disappears on the light footer. */
         html[data-theme="light"] footer a.hopn-link-accent:hover,
         html[data-theme="light"] footer a.hopn-link-accent:focus-visible { color:#245B78 !important; }
@@ -529,10 +535,11 @@
     document.addEventListener('DOMContentLoaded', function() {
         var themeButton = document.getElementById('hopn-theme-toggle');
         if (themeButton) {
+            themeButton.setAttribute('aria-label', document.documentElement.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
             themeButton.addEventListener('click', function() {
                 var nextTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', nextTheme);
-                localStorage.setItem('hopn_theme', nextTheme);
+                try { localStorage.setItem('hopn_theme', nextTheme); } catch (e) {}
                 themeButton.setAttribute('aria-label', nextTheme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
             });
         }

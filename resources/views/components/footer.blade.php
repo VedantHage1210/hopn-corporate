@@ -62,7 +62,7 @@
 
 
 
-                <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display:block; flex-shrink:0;">
+                <svg class="hopn-logo-spin" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false" style="display:block; flex-shrink:0;">
                     <path d="M20 5 L34.5 33 L5.5 33 Z" fill="none" stroke="#8FB8CC" stroke-width="3" stroke-linejoin="round"/>
                     <circle cx="20" cy="5" r="3.6" fill="#8FB8CC"/>
                     <circle cx="5.5" cy="33" r="3.6" fill="#8FB8CC"/>
