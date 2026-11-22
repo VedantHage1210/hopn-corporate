@@ -3,7 +3,7 @@
     $activeLang = $lang;
 
     try {
-        $navEvents = \App\Models\Event::where('is_published', true)->orderBy('date')->limit(8)->get();
+        $navEvents = \App\Models\Event::where('is_published', true)->orderBy('date')->limit(5)->get();
     } catch (\Throwable $e) {
         $navEvents = collect();
     }
@@ -19,7 +19,7 @@
     }
 
     // Ventures dropdown = published products only (by name), plus an "All products" link.
-    $venturesItems = $navProducts->map(fn ($p) => [
+    $venturesItems = $navProducts->take(5)->map(fn ($p) => [
         'en'   => $p->title_en,
         'de'   => $p->title_de ?: $p->title_en,
         'ar'   => $p->title_ar ?: $p->title_en,

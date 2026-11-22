@@ -89,5 +89,7 @@
 <script type="application/ld+json">{!! $schemaExtra !!}</script>
 @endisset
 
-{{-- Favicon --}}
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='8' fill='%23030712'/><path d='M20 8 L32 30 L8 30 Z' fill='none' stroke='%238B5CF6' stroke-width='3.4' stroke-linejoin='round'/><circle cx='20' cy='8' r='3.4' fill='%238B5CF6'/><circle cx='8' cy='30' r='3.4' fill='%238B5CF6'/><circle cx='32' cy='30' r='3.4' fill='%238B5CF6'/></svg>">
+{{-- Favicon: dark HOPn triangle (light in dark browser themes) --}}
+<link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+<link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+<link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=2">
