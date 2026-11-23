@@ -3,6 +3,16 @@
     $activeLang = $lang;
 
     try {
+        $navServices = \App\Models\Service::where('is_published', true)->where('is_active', true)->get();
+    } catch (\Throwable $e) {
+        $navServices = collect();   // e.g. before the menu migration has run
+    }
+    // Solutions mega menu: Services / Technology / Talent and hiring (from the services, grouped in Admin -> Services).
+    $solutionsColumns = $navServices->isNotEmpty() ? \App\Support\SolutionsMenu::columns($navServices, $lang) : [];
+    $solutionsFlat = [];
+    foreach ($solutionsColumns as $col) { $solutionsFlat = array_merge($solutionsFlat, $col['items']); }
+
+    try {
         $navEvents = \App\Models\Event::where('is_published', true)->orderBy('date')->limit(5)->get();
     } catch (\Throwable $e) {
         $navEvents = collect();
@@ -25,7 +35,7 @@
         'ar'   => $p->title_ar ?: $p->title_en,
         'href' => route('products.show', ['lang' => $lang, 'slug' => $p->slug]),
     ])->values()->all();
-    $venturesItems[] = ['en'=>'All products', 'de'=>'Alle Produkte', 'ar'=>'كل المنتجات', 'route'=>'products.index'];
+    $venturesItems[] = ['en'=>'All ventures', 'de'=>'Alle Ventures', 'ar'=>'كل المشاريع', 'route'=>'products.index'];
 
     // Apps dropdown = app names, each opening its own detail page.
     $appsItems = $navPlatformApps->map(fn ($a) => [
@@ -49,7 +59,8 @@
         [
             'key'=>'solutions',
             'label_en'=>'Solutions', 'label_de'=>'Lösungen', 'label_ar'=>'الحلول',
-            'items'=>[
+            'columns'=>$solutionsColumns,
+            'items'=>$solutionsFlat ?: [
                 ['en'=>'Services Overview',        'de'=>'Leistungsübersicht',      'ar'=>'نظرة عامة على الخدمات',   'route'=>'services.index'],
                 ['en'=>'Digital Twins',            'de'=>'Digitale Zwillinge',       'ar'=>'التوائم الرقمية',          'route'=>'digital-twins.index'],
                 ['en'=>'Book an Expert',           'de'=>'Experten buchen',          'ar'=>'احجز خبيرًا',              'route'=>'consulting.index'],
@@ -75,6 +86,7 @@
                 ['en'=>'HOPn Labs',              'de'=>'HOPn Labs',                'ar'=>'مختبرات HOPn',     'route'=>'labs.index'],
                 ['en'=>'Programs',               'de'=>'Programme',                 'ar'=>'البرامج',           'route'=>'programs.index'],
                 ['en'=>'Industries',             'de'=>'Branchen',                  'ar'=>'القطاعات',         'route'=>'industries.index'],
+                ['en'=>'Collaborate with us',    'de'=>'Mit uns zusammenarbeiten',  'ar'=>'تعاون معنا',       'route'=>'collaborate.show'],
             ],
         ],
         [
@@ -118,6 +130,10 @@
             ];
         })->values()->all();
         $group['items'] = array_merge($group['items'], $extra);
+        if (!empty($group['columns']) && $extra) {
+            $lastColumn = array_key_last($group['columns']);
+            $group['columns'][$lastColumn]['items'] = array_merge($group['columns'][$lastColumn]['items'], $extra);
+        }
     }
     unset($group);
 @endphp
@@ -136,6 +152,23 @@
 .hopn-nav-item:hover .hopn-dropdown, .hopn-nav-item:focus-within .hopn-dropdown {
     opacity:1; pointer-events:all; transform:translateX(-50%) translateY(0);
 }
+.hopn-nav-item.hopn-nav-item--mega { position:static; }
+.hopn-dropdown--mega { left:50%; top:100%; width:max-content; max-width:min(980px, 94vw); padding:20px 18px 14px; transform:translateX(-50%) translateY(4px); }
+.hopn-nav-item:hover .hopn-dropdown--mega, .hopn-nav-item:focus-within .hopn-dropdown--mega { transform:translateX(-50%) translateY(0); }
+html:root[data-theme] a.hx-headcta { align-items:center; gap:8px; padding:9px 16px; border-radius:10px; font-size:13px; font-weight:800; letter-spacing:.01em; white-space:nowrap; text-decoration:none !important; color:#FFFFFF !important; background:linear-gradient(135deg,#1D5C7B 0%,#1B7F99 55%,#245B78 100%) !important; border:1px solid rgba(255,255,255,.25); box-shadow:0 0 0 3px rgba(31,163,179,.20), 0 10px 20px -10px rgba(29,92,123,.8); transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
+html:root[data-theme] a.hx-headcta svg { flex:none; transition:transform .3s; }
+html:root[data-theme] a.hx-headcta:hover { transform:translateY(-2px); box-shadow:0 0 0 5px rgba(31,163,179,.28), 0 16px 26px -12px rgba(29,92,123,.9); }
+html:root[data-theme] a.hx-headcta:hover svg { transform:translateX(4px); }
+html:root[data-theme] a.hx-headcta:focus-visible { outline:3px solid #9FE0F2; outline-offset:3px; }
+[dir="rtl"] a.hx-headcta svg { transform:scaleX(-1); }
+[dir="rtl"] a.hx-headcta:hover svg { transform:scaleX(-1) translateX(4px); }
+html:root[data-theme] a.hx-headcta--block { display:flex; justify-content:center; padding:12px 20px; font-size:14px; }
+/* not enough room next to the menu on small laptops: the Project brief button steps aside (it stays in the footer) */
+@media (min-width:1024px) and (max-width:1149px) { .hopn-nav-desktop.hx-headcta--brief { display:none !important; } }
+@media (min-width:1024px) and (max-width:1299px) { html[lang="de"] .hopn-nav-desktop.hx-headcta--brief { display:none !important; } }
+@media (prefers-reduced-motion: reduce) { html:root[data-theme] a.hx-headcta, html:root[data-theme] a.hx-headcta svg { transition:none; } html:root[data-theme] a.hx-headcta:hover, html:root[data-theme] a.hx-headcta:hover svg { transform:none; } }
+.hopn-dropdown--mega::before { content:""; position:absolute; left:0; right:0; top:-26px; height:26px; }
+.hopn-mega-grid { display:grid; gap:4px 28px; }
 .hopn-dropdown a {
     display:flex; align-items:center; padding:9px 14px; border-radius:8px;
     color:#CBD5E1; font-size:13px; text-decoration:none; transition:all 0.15s; white-space:nowrap;
@@ -177,13 +210,29 @@
         {{-- Desktop Nav --}}
         <nav class="hopn-nav-desktop hopn-nav-desktop-flex" aria-label="{{ $activeLang==='ar' ? 'التنقل الرئيسي' : ($activeLang==='de' ? 'Hauptnavigation' : 'Main navigation') }}" style="align-items:center; gap:2px;">
             @foreach($groups as $group)
-            <div class="hopn-nav-item">
+            <div class="hopn-nav-item {{ !empty($group['columns']) ? 'hopn-nav-item--mega' : '' }}">
                 <button class="hopn-trigger" type="button" aria-haspopup="true">
                     {{ $activeLang==='ar'?$group['label_ar']:($activeLang==='de'?$group['label_de']:$group['label_en']) }}
                     <svg style="width:13px;height:13px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
                     </svg>
                 </button>
+                @if(!empty($group['columns']))
+                <div class="hopn-dropdown hopn-dropdown--mega">
+                    <div class="hopn-mega-grid" style="grid-template-columns:repeat({{ count($group['columns']) }}, minmax(190px, max-content));">
+                        @foreach($group['columns'] as $column)
+                        <div>
+                            <div class="hopn-dropdown-header">{{ $activeLang==='ar'?$column['title']['ar']:($activeLang==='de'?$column['title']['de']:$column['title']['en']) }}</div>
+                            @foreach($column['items'] as $item)
+                            <a href="{{ isset($item['href']) ? $item['href'] : route($item['route'], array_merge(['lang'=>$lang], $item['params'] ?? [])) }}">
+                                {{ $activeLang==='ar'?$item['ar']:($activeLang==='de'?$item['de']:$item['en']) }}
+                            </a>
+                            @endforeach
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+                @else
                 <div class="hopn-dropdown">
                     <div class="hopn-dropdown-header">{{ $activeLang==='ar'?$group['label_ar']:($activeLang==='de'?$group['label_de']:$group['label_en']) }}</div>
                     @foreach($group['items'] as $item)
@@ -192,6 +241,7 @@
                     </a>
                     @endforeach
                 </div>
+                @endif
             </div>
             @endforeach
         </nav>
@@ -226,14 +276,20 @@
                 $bookUrl = !empty($siteSettings['scheduling_url'] ?? null) ? $siteSettings['scheduling_url'] : null;
                 $bookLabel = $activeLang==='ar' ? 'احجز مكالمة' : ($activeLang==='de' ? 'Termin buchen' : 'Book a Call');
             @endphp
+            @php
+                $briefLabel = $activeLang==='ar' ? 'ملخص المشروع' : ($activeLang==='de' ? 'Projektbriefing' : 'Project brief');
+            @endphp
             <a href="{{ $bookUrl ?: route('contact.index', ['lang'=>$lang]) }}"
                @if($bookUrl) target="_blank" rel="noopener noreferrer" @endif
                data-hopn-event="Book Call"
-               class="hopn-nav-desktop hopn-nav-desktop-inline"
-               style="align-items:center; gap:6px; padding:8px 20px; border-radius:8px; background:#245B78; color:#FFFFFF; font-size:13px; font-weight:700; text-decoration:none; transition:background-color 0.2s; white-space:nowrap;"
-               onmouseover="this.style.background='#1D4D66'"
-               onmouseout="this.style.background='#245B78'">
+               class="hopn-nav-desktop hopn-nav-desktop-inline hx-headcta">
                 {{ $bookLabel }}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="{{ route('project-brief.show', ['lang'=>$lang]) }}"
+               class="hopn-nav-desktop hopn-nav-desktop-inline hx-headcta hx-headcta--brief">
+                {{ $briefLabel }}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
 
             {{-- Mobile toggle --}}
@@ -282,8 +338,14 @@
             <a href="{{ $bookUrl ?: route('contact.index', ['lang'=>$lang]) }}"
                @if($bookUrl) target="_blank" rel="noopener noreferrer" @endif
                data-hopn-event="Book Call"
-               style="display:flex; align-items:center; justify-content:center; margin:12px 14px 4px; padding:12px 20px; border-radius:8px; background:#245B78; color:#FFFFFF; font-size:14px; font-weight:700; text-decoration:none;">
+               class="hx-headcta hx-headcta--block" style="margin:12px 14px 4px;">
                 {{ $bookLabel }}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="{{ route('project-brief.show', ['lang'=>$lang]) }}"
+               class="hx-headcta hx-headcta--block" style="margin:10px 14px 4px;">
+                {{ $briefLabel }}
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
             </a>
 
             <div x-data="{ mLangOpen:false }" style="padding:12px 14px; border-top:1px solid rgba(255,255,255,0.05); margin-top:8px;">

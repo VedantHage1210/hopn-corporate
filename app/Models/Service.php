@@ -32,6 +32,8 @@ class Service extends Model
 'meta_description_ar',
         'is_active',
         'is_published',
+        'menu_group',
+        'menu_order',
         'published_at',
     ];
 

@@ -60,6 +60,9 @@ Route::prefix('{lang}')
         Route::get('/research/publications/{id}', [\App\Http\Controllers\Public\ResearchController::class, 'show'])->name('research.publications.show.legacy');
 
         Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+        Route::get('/apply-as-a-company', [ServiceController::class, 'apply'])->name('services.apply');
+        Route::get('/collaborate', [PageController::class, 'collaborate'])->name('collaborate.show');
+        Route::get('/project-brief', [PageController::class, 'projectBrief'])->name('project-brief.show');
         Route::get('/services/{slug}', [ServiceController::class, 'show'])->name('services.show');
 
         Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
@@ -120,6 +123,16 @@ Route::post('/careers/{slug}/apply', [CareerController::class, 'apply'])
         Route::post('/partner-inquiry', [LeadController::class, 'partnerInquiry'])
             ->middleware(['throttle:5,1', 'turnstile'])
             ->name('leads.partner');
+
+        Route::post('/service-application', [LeadController::class, 'serviceApplication'])
+            ->middleware(['throttle:5,1', 'turnstile'])
+            ->name('leads.service-application');
+        Route::post('/project-brief', [LeadController::class, 'projectBrief'])
+            ->middleware(['throttle:5,1', 'turnstile'])
+            ->name('leads.project-brief');
+        Route::post('/research-collaboration', [LeadController::class, 'researchCollaboration'])
+            ->middleware(['throttle:5,1', 'turnstile'])
+            ->name('leads.research-collaboration');
 
         Route::post('/book-call', [LeadController::class, 'bookCall'])->middleware(['throttle:5,1', 'turnstile'])->name('leads.book-call');
         Route::post('/investors/request-deck', [LeadController::class, 'requestDeck'])->middleware(['throttle:5,1', 'turnstile'])->name('investors.request-deck');

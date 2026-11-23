@@ -35,6 +35,8 @@ class ServiceController extends Controller
             'body_de'             => ['nullable', 'string'],
             'body_ar'             => ['nullable', 'string'],
             'service_category_id' => ['nullable', 'exists:service_categories,id'],
+            'menu_group'          => ['nullable', 'in:services,technology,talent'],
+            'menu_order'          => ['nullable', 'integer', 'min:0', 'max:999'],
             'meta_title'          => ['nullable', 'string', 'max:255'],
             'meta_title_de'       => ['nullable', 'string', 'max:255'],
             'meta_title_ar'       => ['nullable', 'string', 'max:255'],
@@ -45,6 +47,12 @@ class ServiceController extends Controller
         ]);
 
         $data['slug']         = $data['slug'] ?: Str::slug($data['name']);
+        if (\Illuminate\Support\Facades\Schema::hasColumn('services', 'menu_group')) {
+            $data['menu_group'] = $data['menu_group'] ?? null;
+            $data['menu_order'] = (int) ($data['menu_order'] ?? 0);
+        } else {
+            unset($data['menu_group'], $data['menu_order']);   // menu migration not run yet
+        }
         $data['is_published'] = $request->boolean('is_published');
         $data['is_active']    = $request->boolean('is_active', true);
 
@@ -82,6 +90,8 @@ class ServiceController extends Controller
             'body_de'             => ['nullable', 'string'],
             'body_ar'             => ['nullable', 'string'],
             'service_category_id' => ['nullable', 'exists:service_categories,id'],
+            'menu_group'          => ['nullable', 'in:services,technology,talent'],
+            'menu_order'          => ['nullable', 'integer', 'min:0', 'max:999'],
             'meta_title'          => ['nullable', 'string', 'max:255'],
             'meta_title_de'       => ['nullable', 'string', 'max:255'],
             'meta_title_ar'       => ['nullable', 'string', 'max:255'],
@@ -92,6 +102,12 @@ class ServiceController extends Controller
         ]);
 
         $data['slug']         = $data['slug'] ?: Str::slug($data['name']);
+        if (\Illuminate\Support\Facades\Schema::hasColumn('services', 'menu_group')) {
+            $data['menu_group'] = $data['menu_group'] ?? null;
+            $data['menu_order'] = (int) ($data['menu_order'] ?? 0);
+        } else {
+            unset($data['menu_group'], $data['menu_order']);   // menu migration not run yet
+        }
         $data['is_published'] = $request->boolean('is_published');
         $data['is_active']    = $request->boolean('is_active', true);
 

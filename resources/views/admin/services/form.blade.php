@@ -92,6 +92,24 @@
                     </select>
                 </div>
                 <div>
+                    <label class="mb-1 block text-sm font-medium text-slate-200">Solutions menu column</label>
+                    <select name="menu_group" class="w-full rounded border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
+                        <option value="">— Services (default) —</option>
+                        @foreach(\App\Support\SolutionsMenu::COLUMNS as $key => $titles)
+                            <option value="{{ $key }}" @selected(old('menu_group', $item->menu_group ?? '') === $key)>{{ $titles['en'] }}</option>
+                        @endforeach
+                    </select>
+                    <p class="mt-1 text-xs text-slate-500">Where this service appears in the Solutions menu.</p>
+                    @error('menu_group')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="mb-1 block text-sm font-medium text-slate-200">Menu order</label>
+                    <input type="number" min="0" max="999" name="menu_order" value="{{ old('menu_order', $item->menu_order ?? 0) }}"
+                        class="w-full rounded border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
+                    <p class="mt-1 text-xs text-slate-500">Position inside its column (1 = first). 0 = after the numbered ones.</p>
+                    @error('menu_order')<p class="mt-1 text-xs text-red-400">{{ $message }}</p>@enderror
+                </div>
+                <div>
                     <label class="mb-1 block text-sm font-medium text-slate-200">Hero Image URL</label>
                     <input type="url" name="hero_image_url" value="{{ old('hero_image_url', $item->hero_image ?? '') }}"
                         placeholder="https://example.com/image.jpg"

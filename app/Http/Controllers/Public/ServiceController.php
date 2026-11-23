@@ -31,4 +31,10 @@ class ServiceController extends Controller
 
         return view('public.services.show', compact('service'));
     }
+
+    /** "Apply as a company": intro + the company service application form. */
+    public function apply(string $lang)
+    {
+        return view('public.services.apply', compact('lang'));
+    }
 }

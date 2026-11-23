@@ -83,4 +83,6 @@
         .hopn-doc-cta-btn:hover { transform:translateY(-2px); box-shadow:0 14px 28px -12px rgba(0,0,0,.45); }
     </style>
 
+<x-service-application-section :lang="$lang" :service-name="$svcName" />
+
 </x-layouts.public>

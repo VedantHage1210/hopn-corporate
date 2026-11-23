@@ -32,6 +32,7 @@ use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
+use App\Http\Controllers\Admin\FormOptionController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\Admin\TestimonialController;
@@ -75,6 +76,7 @@ Route::middleware(['auth', 'role:superadmin|admin|editor|publisher|translator'])
     Route::middleware('permission:content.edit')->group(function () {
         Route::resource('services', ServiceController::class)->except(['destroy']);
         Route::resource('service-categories', ServiceCategoryController::class)->except(['destroy']);
+        Route::resource('form-options', FormOptionController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('programs', ProgramController::class)->except(['destroy']);
         Route::resource('products', ProductController::class)->except(['destroy']);
         Route::resource('workshops', WorkshopController::class)->except(['destroy']);

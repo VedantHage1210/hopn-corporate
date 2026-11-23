@@ -32,6 +32,7 @@
     ];
     $defaultContact = [
         ['route' => 'contact.index',         'en' => 'Contact Us',      'de' => 'Kontakt',           'ar' => 'تواصل معنا'],
+        ['route' => 'project-brief.show',    'en' => 'Project brief',   'de' => 'Projektbriefing',   'ar' => 'ملخص المشروع'],
         ['route' => 'partner-inquiry.index', 'en' => 'Partner Inquiry', 'de' => 'Partneranfrage',    'ar' => 'استفسار شراكة'],
         ['route' => 'careers.index',         'en' => 'Apply for a Job', 'de' => 'Job bewerben',      'ar' => 'تقدم لوظيفة'],
     ];

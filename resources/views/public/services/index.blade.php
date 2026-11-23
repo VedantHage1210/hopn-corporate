@@ -106,4 +106,6 @@
     </div>
 </section>
 
+<x-service-application-section :lang="$lang" />
+
 </x-layouts.public>

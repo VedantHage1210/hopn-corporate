@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Models\Program;
 use App\Models\TeamMember;
 use App\Models\Partner;
 use App\Models\Job;
@@ -40,6 +41,24 @@ class PageController extends Controller
                                   ->get();
 
         return view('public.pages.team', compact('founders', 'teamMembers'));
+    }
+
+    /** "Collaborate with us": content comes from the CMS page (slug "collaborate"), plus the research collaboration form. */
+    public function collaborate(string $lang)
+    {
+        $page = Page::where('slug', 'collaborate')->first();
+        if ($page && !$page->is_published) {
+            $page = null;
+        }
+        $programs = Program::where('is_published', true)->orderBy('id')->get();
+
+        return view('public.collaborate', compact('page', 'programs', 'lang'));
+    }
+
+    /** "Project brief": intro + the project brief form. */
+    public function projectBrief(string $lang)
+    {
+        return view('public.project-brief', compact('lang'));
     }
 
     public function show(string $lang, string $slug)
