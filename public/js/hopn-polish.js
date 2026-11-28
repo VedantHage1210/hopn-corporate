@@ -105,6 +105,11 @@
       var imgs = card.querySelectorAll('img');
       for (var i = 0; i < imgs.length; i++) {
         if (imgs[i].closest('.hx-art')) { return true; }
+        /* uploaded photo frames, and photos that are still loading (size is 0 until then), are real media: never add a stock banner above them */
+        if (document.documentElement.getAttribute('data-theme') === 'light') {   /* new design only: dark theme behaves exactly as before */
+          if (imgs[i].closest('.hopn-media-fit')) { return true; }
+          if (!imgs[i].complete && imgs[i].getAttribute('src')) { return true; }
+        }
         var r = imgs[i].getBoundingClientRect();
         if (r.width >= 110 && r.height >= 70) { return true; }
         if (isPartners) { return true; }
@@ -308,3 +313,21 @@
     if (document.readyState !== 'loading') { run(); } else { document.addEventListener('DOMContentLoaded', run); }
   } catch (err) { /* decoration must never break the page */ }
 }());
+
+
+/* New design (light theme only): keep the mega dropdown fully on screen. It opens under its own menu item;
+   on narrow screens this nudges it sideways just enough so no part is cut off. */
+(function () {
+  function clamp(item) {
+    if (document.documentElement.getAttribute('data-theme') !== 'light') { return; }
+    var dd = item.querySelector('.hopn-dropdown--mega'); if (!dd) { return; }
+    dd.style.marginLeft = '0px';
+    var r = dd.getBoundingClientRect(), vw = document.documentElement.clientWidth, m = 16, shift = 0;
+    if (r.right > vw - m) { shift = (vw - m) - r.right; }
+    if (r.left + shift < m) { shift = m - r.left; }
+    dd.style.marginLeft = Math.round(shift) + 'px';
+  }
+  function onEnter(e) { var it = e.target && e.target.closest ? e.target.closest('.hopn-nav-item--mega') : null; if (it) { clamp(it); } }
+  document.addEventListener('mouseover', onEnter, { passive: true });
+  document.addEventListener('focusin', onEnter);
+})();

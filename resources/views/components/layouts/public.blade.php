@@ -7,8 +7,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script>
         (function () {
-            var theme = 'dark'; /* dark by default; the visitor's own choice (sun/moon button) is remembered */
-            try { theme = localStorage.getItem('hopn_theme') || 'dark'; } catch (e) {}
+            var theme = 'light'; /* new design (light) by default; set both 'light' to 'dark' to make dark the default again. The visitor's own choice (sun/moon button) is remembered */
+            try { theme = localStorage.getItem('hopn_theme_v2') || 'light'; } catch (e) {}
             document.documentElement.setAttribute('data-theme', theme);
         }());
     </script>
@@ -539,7 +539,7 @@
             themeButton.addEventListener('click', function() {
                 var nextTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
                 document.documentElement.setAttribute('data-theme', nextTheme);
-                try { localStorage.setItem('hopn_theme', nextTheme); } catch (e) {}
+                try { localStorage.setItem('hopn_theme_v2', nextTheme); } catch (e) {}
                 themeButton.setAttribute('aria-label', nextTheme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
             });
         }
@@ -599,6 +599,8 @@
     <script src="/js/hopn-polish.js?v={{ @filemtime(public_path('js/hopn-polish.js')) ?: 1 }}" defer></script>
     <link rel="stylesheet" href="/css/hopn-motion.css?v={{ @filemtime(public_path('css/hopn-motion.css')) ?: 1 }}">
     <link rel="stylesheet" href="/css/hopn-contrast.css?v={{ @filemtime(public_path('css/hopn-contrast.css')) ?: 1 }}">
+    {{-- New warm-editorial design (applies to the LIGHT theme only; dark theme untouched). Keep LAST. Remove this line to revert. --}}
+    <link rel="stylesheet" href="/css/hopn-anthropic.css?v={{ @filemtime(public_path('css/hopn-anthropic.css')) ?: 1 }}">
     <script src="/js/hopn-motion.js?v={{ @filemtime(public_path('js/hopn-motion.js')) ?: 1 }}" defer></script>
 </head>
 <body @if($lang === 'ar') style="direction:rtl;" @endif>

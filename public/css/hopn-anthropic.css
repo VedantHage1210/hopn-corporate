@@ -1,0 +1,480 @@
+/* ==========================================================================
+   HOPn — "Warm editorial" design layer (inspired by anthropic.com)
+   --------------------------------------------------------------------------
+   Loaded LAST in components/layouts/public.blade.php, so it re-skins the
+   existing pages without touching their markup.
+   To revert: remove the one <link> to this file in the layout.
+
+   Direction:  warm ivory paper, near-black ink, serif headlines, calm pill
+               buttons, hairline cards, almost no motion, dark footer.
+   Scope:      applies ONLY when data-theme="light". The dark theme is untouched.
+   Accent:     HOPn teal. Change --a-accent below to re-brand in one line.
+   ========================================================================== */
+
+html[data-theme="light"] {
+  --a-ivory:       #FAF9F5;   /* page */
+  --a-oat:         #F0EEE6;   /* tinted sections, chips */
+  --a-card:        #FFFFFF;
+  --a-line:        #E3DFD3;
+  --a-line-strong: #CFCABB;
+  --a-ink:         #141413;
+  --a-ink-2:       #3D3D3A;
+  --a-muted:       #5E5D59;
+  --a-accent:      #245B78;   /* HOPn teal: links + focus only */
+  --a-accent-hover:#1D4D66;
+  --a-radius-sm:   10px;
+  --a-radius:      16px;
+  --a-radius-lg:   24px;
+  --a-serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --a-sans:  "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+
+  /* re-point the older token sets so legacy rules pick up the new palette */
+  --hx-bg:#FAF9F5; --hx-bg2:#FAF9F5; --hx-tint:#F0EEE6;
+  --hx-ink:#141413; --hx-mute:#5E5D59; --hx-line:#E3DFD3;
+  --hx-accent:#245B78; --hx-card:#FFFFFF;
+  --hx-shadow:none; --hx-shadow-hover:none;
+  --hopn-ink:#141413; --hopn-ink-muted:#5E5D59; --hopn-line:#E3DFD3;
+  --hopn-surface:#FFFFFF; --hopn-surface-alt:#FAF9F5; --hopn-surface-tint:#F0EEE6;
+  --hopn-paper:#FAF9F5; --hopn-panel:#FFFFFF;
+}
+
+/* ---------- Page ---------- */
+html:root[data-theme="light"] body { background:var(--a-ivory) !important; color:var(--a-ink); }
+html:root[data-theme="light"] body { font-size:17px; line-height:1.65; }
+/* default text colour for plain paragraphs. :where() = zero specificity, so any component/class/inline colour still wins */
+:where(html[data-theme="light"] main) :is(p, li) { color:var(--a-muted); }
+
+/* ---------- Type: serif headlines, calm weights ---------- */
+html:root[data-theme="light"]:not([lang="ar"]) h1,
+html:root[data-theme="light"]:not([lang="ar"]) h2,
+html:root[data-theme="light"]:not([lang="ar"]) h3,
+html:root[data-theme="light"]:not([lang="ar"]) .hopn-wordmark {
+  font-family:var(--a-serif) !important;
+}
+html:root[data-theme="light"] main h1,
+html:root[data-theme="light"] main h2,
+html:root[data-theme="light"] main h3,
+html:root[data-theme="light"] main h4,
+html:root[data-theme="light"] main section h1,
+html:root[data-theme="light"] main section h2,
+html:root[data-theme="light"] main section h3,
+html:root[data-theme="light"] main section h4 {
+  color:var(--a-ink) !important;
+  font-weight:400 !important;
+  text-shadow:none !important;
+  text-wrap:balance;
+}
+:where(html[data-theme="light"] main) :is(h1,h2,h3,h4) { letter-spacing:-0.02em; line-height:1.12; }
+:where(html[data-theme="light"] main) h1 { font-size:clamp(40px,5.6vw,76px); line-height:1.04; letter-spacing:-0.03em; }
+:where(html[data-theme="light"] main) h2 { font-size:clamp(30px,3.8vw,52px); }
+:where(html[data-theme="light"] main) h3 { font-size:clamp(20px,2vw,26px); line-height:1.25; }
+:where(html[data-theme="light"] main) h4 { font-size:18px; }
+html:root[data-theme="light"] main h4 { font-weight:500 !important; }
+/* headline spans must not keep old gradient / coloured accents */
+html:root[data-theme="light"] main h1 span, html:root[data-theme="light"] main h2 span,
+html:root[data-theme="light"] main section h1 span, html:root[data-theme="light"] main section h2 span {
+  background:none !important; -webkit-text-fill-color:currentColor !important; color:inherit !important;
+}
+html[data-theme="light"][lang="ar"] main h1,
+html[data-theme="light"][lang="ar"] main h2,
+html[data-theme="light"][lang="ar"] main h3 { letter-spacing:0; line-height:1.3; }
+
+/* links inside copy */
+html:root[data-theme="light"] main p a:not([class*="btn"]):not([style*="background"]),
+html:root[data-theme="light"] main li a:not([class*="btn"]):not([style*="background"]) {
+  color:var(--a-ink) !important; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px;
+}
+html:root[data-theme="light"] main p a:not([class*="btn"]):not([style*="background"]):hover { color:var(--a-accent) !important; }
+
+/* ---------- Header ---------- */
+html:root[data-theme="light"] header,
+html:root[data-theme="light"] header.sticky {
+  background:rgba(250,249,245,.92) !important;
+  -webkit-backdrop-filter:saturate(1.4) blur(14px); backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--a-line) !important;
+}
+html:root[data-theme="light"] header > .container-shell { height:68px !important; }
+html:root[data-theme="light"] header .hopn-wordmark {
+  font-size:26px !important; font-weight:500 !important; letter-spacing:-0.02em !important; color:var(--a-ink) !important;
+}
+html:root[data-theme="light"] header .hopn-logo-spin path { stroke:var(--a-ink) !important; }
+html:root[data-theme="light"] header .hopn-logo-spin circle { fill:var(--a-ink) !important; }
+
+html:root[data-theme="light"] .hopn-trigger {
+  font-size:15px; font-weight:400; color:var(--a-ink) !important; padding:8px 12px; border-radius:999px;
+}
+html:root[data-theme="light"] .hopn-trigger:hover,
+html:root[data-theme="light"] .hopn-nav-item:hover .hopn-trigger,
+html:root[data-theme="light"] .hopn-nav-item:focus-within .hopn-trigger { background:var(--a-oat) !important; color:var(--a-ink) !important; }
+
+html:root[data-theme="light"] .hopn-dropdown,
+html:root[data-theme="light"] header [x-show="langOpen"] {
+  background:var(--a-ivory) !important; border:1px solid var(--a-line) !important;
+  border-radius:var(--a-radius) !important; box-shadow:0 12px 32px rgba(20,20,19,.08) !important;
+}
+html:root[data-theme="light"] .hopn-dropdown a { font-size:14.5px; color:var(--a-ink-2) !important; border-radius:10px; }
+html:root[data-theme="light"] .hopn-dropdown a:hover { background:var(--a-oat) !important; color:var(--a-ink) !important; }
+html:root[data-theme="light"] .hopn-dropdown-header {
+  font-size:12px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--a-muted) !important; border-color:var(--a-line) !important;
+}
+html:root[data-theme="light"] .hopn-lang-item { color:var(--a-ink-2) !important; }
+html:root[data-theme="light"] .hopn-lang-item.active { background:var(--a-oat) !important; color:var(--a-ink) !important; }
+html:root[data-theme="light"] header button[aria-haspopup],
+html:root[data-theme="light"] header .hopn-mobile-toggle {
+  border-color:var(--a-line) !important; background:transparent !important; color:var(--a-ink) !important; border-radius:999px !important;
+}
+html:root[data-theme="light"] header [x-data] > button[type="button"] { border-color:var(--a-line-strong) !important; background:transparent !important; color:var(--a-ink) !important; border-radius:999px !important; }
+
+/* header buttons: dark pill + outline pill */
+html:root[data-theme="light"] a.hx-headcta {
+  background:var(--a-ink) !important; background-image:none !important; color:var(--a-ivory) !important;
+  border-radius:999px !important; box-shadow:none !important; font-weight:500 !important; font-size:14px; padding:10px 18px;
+}
+html:root[data-theme="light"] a.hx-headcta:hover { background:var(--a-ink-2) !important; transform:none !important; box-shadow:none !important; }
+html:root[data-theme="light"] header a[data-hopn-event].hx-headcta { color:var(--a-ivory) !important; }
+html:root[data-theme="light"] header .hopn-mobile-menu { background:var(--a-ivory) !important; border-top:1px solid var(--a-line) !important; }
+html:root[data-theme="light"] header .hopn-mobile-menu a:not(.hx-headcta),
+html:root[data-theme="light"] header .hopn-mobile-menu button { color:var(--a-ink) !important; }
+
+/* ---------- Buttons everywhere: dark pills ---------- */
+html:root[data-theme="light"] .btn-primary,
+html:root[data-theme="light"] main .hopn-lift-btn,
+html:root[data-theme="light"] main a.hopn-lift-btn,
+html:root[data-theme="light"] .hopn-btn-primary,
+html:root[data-theme="light"] .hopn-btn-primary-green,
+html:root[data-theme="light"] .hopn-homepage a.hx-btn-solid,
+html:root[data-theme="light"] main a[style*="background:#245B78"],
+html:root[data-theme="light"] main button[style*="background:#245B78"],
+html:root[data-theme="light"] main a[style*="background:#4F6EF7"],
+html:root[data-theme="light"] main button[style*="background:#4F6EF7"],
+html:root[data-theme="light"] main a[style*="background:#8B5CF6"],
+html:root[data-theme="light"] main button[style*="background:#8B5CF6"],
+html:root[data-theme="light"] main a[style*="background:#10B981"],
+html:root[data-theme="light"] main button[style*="background:#10B981"],
+html:root[data-theme="light"] main a[style*="background:#06B6D4"],
+html:root[data-theme="light"] main button[style*="background:#06B6D4"],
+html:root[data-theme="light"] main a[style*="background:#F59E0B"],
+html:root[data-theme="light"] main button[style*="background:#F59E0B"],
+html:root[data-theme="light"] #hopn-newsletter-submit,
+html:root[data-theme="light"] #cookie-banner #cookie-accept {
+  background:var(--a-ink) !important; background-image:none !important; color:var(--a-ivory) !important;
+  border:1px solid var(--a-ink) !important; border-radius:999px !important; box-shadow:none !important;
+  font-weight:500 !important; text-shadow:none !important;
+}
+html:root[data-theme="light"] .btn-primary:hover,
+html:root[data-theme="light"] main .hopn-lift-btn:hover,
+html:root[data-theme="light"] .hopn-btn-primary:hover,
+html:root[data-theme="light"] .hopn-btn-primary-green:hover,
+html:root[data-theme="light"] .hopn-homepage a.hx-btn-solid:hover,
+html:root[data-theme="light"] main a[style*="background:#245B78"]:hover,
+html:root[data-theme="light"] main button[style*="background:#245B78"]:hover,
+html:root[data-theme="light"] #hopn-newsletter-submit:hover,
+html:root[data-theme="light"] #cookie-banner #cookie-accept:hover { background:var(--a-ink-2) !important; border-color:var(--a-ink-2) !important; transform:none !important; }
+
+html:root[data-theme="light"] .hopn-btn-secondary,
+html:root[data-theme="light"] .hopn-homepage a.hx-btn-ghost,
+html:root[data-theme="light"] .hopn-homepage .hopn-btn-secondary,
+html:root[data-theme="light"] .hopn-btn-outline-blue, html:root[data-theme="light"] .hopn-btn-outline-purple,
+html:root[data-theme="light"] .hopn-btn-outline-amber, html:root[data-theme="light"] .hopn-btn-outline-neutral {
+  background:transparent !important; color:var(--a-ink) !important;
+  border:1px solid var(--a-line-strong) !important; border-radius:999px !important; box-shadow:none !important; font-weight:500 !important;
+}
+html:root[data-theme="light"] .hopn-btn-secondary:hover,
+html:root[data-theme="light"] .hopn-homepage a.hx-btn-ghost:hover,
+html:root[data-theme="light"] .hopn-btn-outline-neutral:hover { background:var(--a-oat) !important; transform:none !important; }
+html:root[data-theme="light"] .hopn-homepage .hx-btn { border-radius:999px !important; padding:14px 26px; font-size:15px; font-weight:500; }
+
+/* ---------- Heroes ----------
+   The site's own stylesheets already give every hero its look: dark-teal scrim over video/photo with white text
+   (hopn-polish.css, hopn-contrast.css). That look is kept as it was. Here we only: use ONE calm text column on the homepage
+   (no 3D plates), and set the headline in the serif. Colours of hero text/background are NOT overridden. */
+html[data-theme="light"] .hx-scene, html[data-theme="light"] .hopn-hero-field { display:none !important; }
+html[data-theme="light"] .hx-hero-grid { grid-template-columns:minmax(0,1fr) !important; gap:0 !important; padding-top:112px !important; padding-bottom:96px !important; }
+html[data-theme="light"] .hx-hero-grid .hopn-hero-text { max-width:880px; text-align:start; }
+html[data-theme="light"] .hopn-homepage .hx-hero .hx-h1:not(#hx) {
+  font-family:var(--a-serif) !important; font-weight:400 !important; font-size:clamp(42px,5.6vw,80px) !important;
+  line-height:1.04 !important; letter-spacing:-0.03em !important; max-width:17ch; text-wrap:balance;
+}
+html[data-theme="light"][lang="ar"] .hopn-homepage .hx-hero .hx-h1:not(#hx) { font-family:inherit !important; max-width:none; letter-spacing:0 !important; }
+html[data-theme="light"] .hopn-homepage .hx-hero .hx-badge span:not(#hx) { font-size:14px !important; font-weight:500 !important; letter-spacing:0 !important; text-transform:none !important; }
+html[data-theme="light"] .hx-badge i { display:none !important; }
+html[data-theme="light"] .hx-badge { background:none !important; border:0 !important; padding:0 !important; margin-bottom:24px !important; }
+html[data-theme="light"] .hopn-hero-in { animation:none !important; opacity:1 !important; }
+html[data-theme="light"] .hx-stats { border:0 !important; border-top:1px solid rgba(255,255,255,.28) !important; background:none !important; border-radius:0 !important; margin-top:48px; }
+html[data-theme="light"] .hx-stats > div { border-inline-end:0 !important; padding:24px 40px 0 0 !important; }
+html[data-theme="light"] .hopn-homepage .hx-hero .hx-stats b:not(#hx) { font-family:var(--a-serif); font-weight:400 !important; font-size:40px !important; }
+@media (max-width:760px) { html[data-theme="light"] .hx-hero-grid { padding-top:72px !important; padding-bottom:56px !important; } }
+
+/* ---- Buttons on the dark-teal heroes ----
+   Background AND text colour are set together in the same rule, so they can never end up the same colour.
+   Main action = ivory pill with dark text. Everything else (Contact Us, Explore ...) = white outline with white text. */
+html[data-theme="light"] main :is(section.hx-hero, section.hx-hero2.hx-hasvideo, section.hopn-hero, section.hx-about-hero, section.hx-vidsec) :is(a,button):is([style*="background"],[class*="btn"],[class*="button"],.hopn-lift-btn,.hopn-link-fade,.hopn-bg-brighten,.hopn-opacity-btn,.hopn-open-product,.hopn-ev-btn):not(#hx):not(#hx2) {
+  background:transparent !important; background-image:none !important; color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.65) !important; border-radius:999px !important; box-shadow:none !important; text-shadow:none !important; font-weight:600 !important;
+}
+html[data-theme="light"] main :is(section.hx-hero, section.hx-hero2.hx-hasvideo, section.hopn-hero, section.hx-about-hero, section.hx-vidsec) :is(a,button):is([style*="background"],[class*="btn"],[class*="button"],.hopn-lift-btn,.hopn-link-fade,.hopn-bg-brighten,.hopn-opacity-btn,.hopn-open-product,.hopn-ev-btn):not(#hx):not(#hx2):hover { background:rgba(255,255,255,.16) !important; }
+html[data-theme="light"] main :is(section.hx-hero, section.hx-hero2.hx-hasvideo, section.hopn-hero, section.hx-about-hero, section.hx-vidsec) :is(a,button):is([style*="background:#245B78"],[style*="background: #245B78"],[class*="primary"],[class*="solid"],.hopn-open-product,.hopn-link-fade,.hopn-lift-btn):not(.hopn-opacity-btn):not(.hopn-bg-brighten):not(#hx):not(#hx2) {
+  background:#FAF9F5 !important; color:#141413 !important; -webkit-text-fill-color:#141413 !important; border-color:#FAF9F5 !important;
+}
+html[data-theme="light"] main :is(section.hx-hero, section.hx-hero2.hx-hasvideo, section.hopn-hero, section.hx-about-hero, section.hx-vidsec) :is(a,button):is([style*="background:#245B78"],[style*="background: #245B78"],[class*="primary"],[class*="solid"],.hopn-open-product,.hopn-link-fade,.hopn-lift-btn):not(.hopn-opacity-btn):not(.hopn-bg-brighten):not(#hx):not(#hx2):hover { background:#FFFFFF !important; }
+/* whatever sits inside a button (text span, arrow icon) follows the button's own colour */
+html[data-theme="light"] main :is(section.hx-hero, section.hx-hero2.hx-hasvideo, section.hopn-hero, section.hx-about-hero, section.hx-vidsec) :is(a,button):is([style*="background"],[class*="btn"],[class*="button"],.hopn-lift-btn,.hopn-link-fade,.hopn-bg-brighten,.hopn-opacity-btn,.hopn-open-product,.hopn-ev-btn):not(#hx):not(#hx2) * { color:inherit !important; -webkit-text-fill-color:currentColor !important; }
+
+/* ---------- Sections: generous air, paper / oat rhythm, no gradients ---------- */
+html:root[data-theme="light"] .hopn-homepage section:not(.hx-hero):not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero),
+html:root[data-theme="light"] .hopn-homepage section.homepage-secondary:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero),
+html:root[data-theme="light"] .hopn-homepage section.hx-alt:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero),
+html:root[data-theme="light"] .hopn-homepage .hopn-partners,
+html:root[data-theme="light"] main section[style*="background:#030712"],
+html:root[data-theme="light"] main section[style*="background:#050A14"],
+html:root[data-theme="light"] main section[style*="background:#080D1A"] {
+  background:var(--a-ivory) !important; background-image:none !important; border-top:0 !important; border-bottom:0 !important;
+}
+html:root[data-theme="light"] .hopn-homepage section.hx-tint:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero),
+html:root[data-theme="light"] .hopn-homepage section:nth-of-type(even):not(.hx-hero):not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero) { background:var(--a-oat) !important; }
+html:root[data-theme="light"] .hx-sec { padding:112px 0; }
+html:root[data-theme="light"] .hopn-homepage section[style*="padding:100px 0"]:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero) { padding:112px 0 !important; }
+@media (max-width:760px) {
+  html:root[data-theme="light"] .hx-sec,
+  html:root[data-theme="light"] .hopn-homepage section[style*="padding:100px 0"]:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero) { padding:72px 0 !important; }
+  html[data-theme="light"] .hx-hero-grid { padding-top:72px !important; padding-bottom:56px !important; }
+}
+html:root[data-theme="light"] .hx-head { margin-bottom:56px; }
+
+/* ---------- Cards: white, hairline, soft radius, no lift ---------- */
+html:root[data-theme="light"] main .hopn-lift-card,
+html:root[data-theme="light"] main .hopn-lift-card-nobg,
+html:root[data-theme="light"] main .card-panel,
+html:root[data-theme="light"] main .hx-card,
+html:root[data-theme="light"] .hopn-homepage .hopn-service-card,
+html:root[data-theme="light"] .hopn-homepage .hopn-product-card,
+html:root[data-theme="light"] .hopn-homepage .hopn-industry-card,
+html:root[data-theme="light"] .hopn-homepage .hopn-strategy-step,
+html:root[data-theme="light"] .hx-grid3 > *, html:root[data-theme="light"] .hx-grid2x > * {
+  background:var(--a-card) !important; border:1px solid var(--a-line) !important;
+  border-radius:var(--a-radius) !important; box-shadow:none !important;
+}
+html:root[data-theme="light"] main .hopn-lift-card:hover,
+html:root[data-theme="light"] main .hopn-lift-card-nobg:hover,
+html:root[data-theme="light"] main .card-panel:not(form):hover,
+html:root[data-theme="light"] main .hx-card:hover,
+html:root[data-theme="light"] .hopn-homepage .hopn-product-card:hover,
+html:root[data-theme="light"] .hopn-homepage .hopn-service-card:hover {
+  transform:none !important; box-shadow:none !important; border-color:var(--a-ink) !important;
+}
+html:root[data-theme="light"] main .hopn-lift-card:hover img,
+html:root[data-theme="light"] main .hopn-lift-card-nobg:hover img,
+html:root[data-theme="light"] main .card-panel:hover img { transform:none !important; }
+html:root[data-theme="light"] main .hopn-lift-card > [style*="height:3px"] { display:none; }       /* old coloured top bars */
+html:root[data-theme="light"] main .hopn-lift-card [style*="linear-gradient"] { background-color:var(--a-oat) !important; }
+html:root[data-theme="light"] .hopn-media-fit { background:var(--a-oat) !important; border-radius:12px; }
+
+/* neutral rainbow chips / dots / hairlines to one calm tone */
+html:root[data-theme="light"] main [style*="background:rgba(79,110,247,"],
+html:root[data-theme="light"] main [style*="background:rgba(139,92,246,"],
+html:root[data-theme="light"] main [style*="background:rgba(16,185,129,"],
+html:root[data-theme="light"] main [style*="background:rgba(6,182,212,"],
+html:root[data-theme="light"] main [style*="background:rgba(245,158,11,"],
+html:root[data-theme="light"] main [style*="background:rgba(236,72,153,"] { background-color:var(--a-oat) !important; }
+html:root[data-theme="light"] main [style*=" color:#8FB8CC"], html:root[data-theme="light"] main [style^="color:#8FB8CC"],
+html:root[data-theme="light"] main [style*=" color:#818CF8"], html:root[data-theme="light"] main [style^="color:#818CF8"] { color:var(--a-ink-2) !important; }
+html:root[data-theme="light"] .hopn-status-badge { background:var(--a-oat) !important; border:0 !important; color:var(--a-ink-2) !important; border-radius:999px; font-weight:400; }
+
+/* ---------- Forms ---------- */
+html:root[data-theme="light"] main form input:not([type="checkbox"]):not([type="radio"]),
+html:root[data-theme="light"] main form textarea,
+html:root[data-theme="light"] main form select {
+  background:var(--a-card) !important; color:var(--a-ink) !important; border:1px solid var(--a-line-strong) !important; border-radius:12px !important;
+}
+html:root[data-theme="light"] main form input:focus, html:root[data-theme="light"] main form textarea:focus, html:root[data-theme="light"] main form select:focus {
+  border-color:var(--a-ink) !important; box-shadow:0 0 0 3px rgba(20,20,19,.08) !important;
+}
+html:root[data-theme="light"] main form label { color:var(--a-ink-2) !important; font-weight:500; }
+
+/* ---------- Cookie banner ---------- */
+html:root[data-theme="light"] #cookie-banner { background:var(--a-card) !important; border:1px solid var(--a-line) !important; border-radius:var(--a-radius) !important; }
+html:root[data-theme="light"] #cookie-banner p { color:var(--a-ink-2) !important; }
+html:root[data-theme="light"] #cookie-banner button:not(#cookie-accept) { background:transparent !important; color:var(--a-ink) !important; border:1px solid var(--a-line-strong) !important; border-radius:999px !important; }
+
+/* ---------- Footer: dark ink, ivory text ---------- */
+html:root[data-theme="light"] footer {
+  background:var(--a-ink) !important; border-top:0 !important; color:#E9E6DC;
+}
+html:root[data-theme="light"] footer p, html:root[data-theme="light"] footer span, html:root[data-theme="light"] footer div,
+html:root[data-theme="light"] footer li { color:#B0AEA5 !important; font-weight:400 !important; opacity:1 !important; }
+html:root[data-theme="light"] footer a, html:root[data-theme="light"] footer button.hopn-link-accent {
+  color:#E9E6DC !important; font-weight:400 !important; text-decoration:none; font-size:15px;
+}
+html:root[data-theme="light"] footer a:hover, html:root[data-theme="light"] footer a.hopn-link-accent:hover, html:root[data-theme="light"] footer button.hopn-link-accent:hover {
+  color:#FFFFFF !important; text-decoration:underline; text-underline-offset:3px;
+}
+html:root[data-theme="light"] footer h1, html:root[data-theme="light"] footer h2, html:root[data-theme="light"] footer h3,
+html:root[data-theme="light"] footer h4, html:root[data-theme="light"] footer strong {
+  color:#FAF9F5 !important; font-family:var(--a-sans) !important; font-size:14px !important; font-weight:500 !important; letter-spacing:0 !important; text-transform:none !important;
+}
+html:root[data-theme="light"] footer a[aria-label="HOPn"] svg path { stroke:#FAF9F5 !important; }
+html:root[data-theme="light"] footer a[aria-label="HOPn"] svg circle { fill:#FAF9F5 !important; }
+html:root[data-theme="light"] footer a[aria-label="HOPn"] span { color:#FAF9F5 !important; font-family:var(--a-serif); font-size:26px !important; font-weight:500 !important; }
+html:root[data-theme="light"] footer [style*="border-top"], html:root[data-theme="light"] footer [style*="border-bottom"] { border-color:rgba(250,249,245,.14) !important; }
+html:root[data-theme="light"] footer input { background:transparent !important; color:#FAF9F5 !important; border:1px solid rgba(250,249,245,.3) !important; border-radius:999px !important; }
+html:root[data-theme="light"] footer #hopn-newsletter-submit { background:#FAF9F5 !important; color:var(--a-ink) !important; border-color:#FAF9F5 !important; }
+html:root[data-theme="light"] footer .hopn-social-icon { border-color:rgba(250,249,245,.25) !important; color:#E9E6DC !important; background:transparent !important; border-radius:999px; }
+
+/* ---------- Focus, motion ---------- */
+html[data-theme="light"] a:focus-visible,
+html[data-theme="light"] button:focus-visible,
+html[data-theme="light"] input:focus-visible,
+html[data-theme="light"] select:focus-visible,
+html[data-theme="light"] textarea:focus-visible,
+html[data-theme="light"] summary:focus-visible {
+  outline:2px solid var(--a-accent) !important; outline-offset:3px !important;
+}
+html[data-theme="light"] .hopn-skip-link { background:var(--a-ink) !important; }
+html[data-theme="light"] .hopn-reveal,
+html[data-theme="light"] .hopn-reveal.is-visible { transform:none !important; transition:opacity .5s ease !important; }  /* fade only, no slide-up */
+
+/* decorative orbit arcs / hairlines the old sections draw */
+html[data-theme="light"] .hx-host::before,
+html[data-theme="light"] .hx-host::after,
+html[data-theme="light"] .hx-sec::before,
+html[data-theme="light"] .hx-sec::after,
+html[data-theme="light"] .hopn-homepage section:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero)::before,
+html[data-theme="light"] .hopn-homepage section:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero)::after { display:none !important; }
+
+/* the layout sets the universal Inter font rule, so spans/em/strong inside headlines must inherit the serif explicitly */
+html:root[data-theme="light"] h1 *, html:root[data-theme="light"] h2 *, html:root[data-theme="light"] h3 * { font-family:inherit !important; }
+
+/* ---------- Safety nets (found by the automated contrast audit) ---------- */
+/* filled buttons always keep light text, whatever older rule set a colour */
+html[data-theme="light"] main :is(a,button).btn-primary:not(#hx),
+html[data-theme="light"] main :is(a,button).hopn-btn-primary:not(#hx),
+html[data-theme="light"] main a.hopn-lift-btn:not(#hx),
+html[data-theme="light"] .hopn-homepage a.hx-btn-solid:not(#hx) { color:var(--a-ivory) !important; }
+/* validation / error text: readable on the pale-red boxes */
+html[data-theme="light"] main [style*="color:#FDA4AF"], html[data-theme="light"] main [style*="color: #FDA4AF"],
+html[data-theme="light"] main [style*="color:#FCA5A5"] { color:#9F1239 !important; }
+
+/* ---------- Specificity fixes found while testing against the real layout ---------- */
+/* header call-to-action buttons: older rules paint a teal gradient with #hx-level specificity */
+html[data-theme="light"] header a.hx-headcta:not(#hx):not(#hx2),
+html[data-theme="light"] header a.hx-headcta.hopn-nav-desktop-inline:not(#hx):not(#hx2) {
+  background:var(--a-ink) !important; background-image:none !important; color:var(--a-ivory) !important;
+  border:1px solid var(--a-ink) !important; border-radius:999px !important; box-shadow:none !important; text-shadow:none !important;
+}
+html[data-theme="light"] header a.hx-headcta:not(#hx):not(#hx2):hover { background:var(--a-ink-2) !important; border-color:var(--a-ink-2) !important; }
+/* headline spans: one weight, one colour (inline weights / accent colours made "half bold" headlines) */
+html[data-theme="light"] main :is(h1,h2,h3) :is(span,em,strong,b):not(#hx):not(#hx2) {
+  font-weight:inherit !important; color:inherit !important; -webkit-text-fill-color:currentColor !important; background:none !important; font-style:normal;
+}
+
+/* heading weights: strong specificity so inline 700-900 weights from old pages stop shouting */
+html[data-theme="light"] main :is(h1,h2):not(#hx):not(#hx2) { font-weight:400 !important; }
+html[data-theme="light"] main :is(h3,h4):not(#hx):not(#hx2) { font-weight:500 !important; }
+html[data-theme="light"] main :is(h1,h2,h3,h4):not(#hx):not(#hx2) { text-transform:none !important; }
+
+
+/* small dark Tailwind chips (industry / service tags) -> calm oat chips */
+html[data-theme="light"] main span[class*="bg-slate-800"]:not(#hx),
+html[data-theme="light"] main span[class*="bg-slate-700"]:not(#hx),
+html[data-theme="light"] main span[class*="bg-slate-900"]:not(#hx) {
+  background:var(--a-oat) !important; color:var(--a-ink-2) !important; border-radius:999px !important; padding:3px 10px !important;
+}
+
+/* footer call-to-action: ivory pill on the dark footer, no glow */
+html[data-theme="light"] footer a.hx-footcta:not(#hx):not(#hx2) {
+  background:var(--a-ivory) !important; background-image:none !important; color:var(--a-ink) !important;
+  border:1px solid var(--a-ivory) !important; border-radius:999px !important; box-shadow:none !important; text-shadow:none !important; font-weight:500 !important;
+}
+html[data-theme="light"] footer a.hx-footcta:not(#hx):not(#hx2):hover { background:#fff !important; transform:none !important; }
+html[data-theme="light"] footer input[type="checkbox"] { accent-color:var(--a-ivory); }
+
+
+/* =====================================================================
+   Round 2 fixes (found on the real site)
+   ===================================================================== */
+
+/* ---- Mega dropdown: open right under its own menu item, and stay open while the mouse travels down ---- */
+html[data-theme="light"] .hopn-nav-item.hopn-nav-item--mega { position:relative !important; }
+html[data-theme="light"] .hopn-dropdown--mega {
+  left:0 !important; right:auto !important; top:calc(100% + 10px) !important;
+  transform:translateY(4px) !important; max-width:min(980px, calc(100vw - 32px));
+}
+html[data-theme="light"] .hopn-nav-item:hover .hopn-dropdown--mega,
+html[data-theme="light"] .hopn-nav-item:focus-within .hopn-dropdown--mega { transform:translateY(0) !important; }
+html[data-theme="light"] .hopn-dropdown--mega::before { top:-24px !important; height:24px !important; }   /* invisible bridge between item and panel */
+/* small dropdowns (language) keep their own centring but get the same bridge */
+html[data-theme="light"] .hopn-dropdown:not(.hopn-dropdown--mega)::before { content:""; position:absolute; left:0; right:0; top:-16px; height:16px; }
+
+/* ---- Partner tiles: logo first, no box, no big padding ---- */
+html[data-theme="light"] .hopn-partner-item, html[data-theme="light"] .hopn-partner-card,
+html[data-theme="light"] .hopn-homepage .hopn-partner-item:not(#hx), html[data-theme="light"] .hopn-homepage .hopn-partner-card:not(#hx) {
+  background:transparent !important; border:0 !important; box-shadow:none !important; border-radius:0 !important;
+  padding:8px 14px !important; min-width:0 !important;
+}
+html[data-theme="light"] .hopn-partner-item img, html[data-theme="light"] .hopn-partner-card img {
+  width:auto !important; height:auto !important; max-width:150px !important; max-height:56px !important; object-fit:contain !important; padding:0 !important;
+  background:none !important; filter:none !important; opacity:1 !important; margin:0 0 12px !important;
+}
+html[data-theme="light"] .hopn-partner-item span, html[data-theme="light"] .hopn-partner-card span {
+  font-family:var(--a-sans) !important; font-size:14px !important; font-weight:500 !important; color:var(--a-ink-2) !important;
+}
+html[data-theme="light"] .hopn-homepage .hopn-partner-track { gap:8px 28px !important; align-items:flex-start; }
+
+/* ---- Event / product photos fill their frame (no tiny centred picture); app logos still fit whole ---- */
+html[data-theme="light"] main :is(a[href*="/events/"], a[href*="/products/"], a.hopn-lift-card-nobg) .hopn-media-fit > img:not(#hx):not(#hx2) {
+  width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; object-fit:cover !important; padding:0 !important;
+}
+
+/* ---- Sticky header: stays visible while scrolling ----
+   The page sets overflow-x:hidden on <html> AND <body>, which turns <body> into a scroll container
+   and makes `position:sticky` scroll away. `clip` stops sideways scroll without that side effect. */
+html[data-theme="light"], html[data-theme="light"] body { overflow-x:clip !important; }
+html[data-theme="light"] header.sticky { position:sticky !important; top:0 !important; }
+
+
+/* ---- About page + any "ab-card" partner grid: logos on the page itself, no box, no padding ---- */
+html[data-theme="light"] #partners .ab-grid { display:flex !important; flex-wrap:wrap; gap:28px 48px !important; align-items:flex-end; }
+html[data-theme="light"] #partners .ab-card:not(#hx) {
+  background:transparent !important; border:0 !important; box-shadow:none !important; border-radius:0 !important;
+  padding:0 !important; margin:0 !important; width:auto !important; min-width:0 !important; text-align:left !important; transform:none !important;
+}
+html[data-theme="light"] #partners .ab-card img {
+  display:block; max-height:64px !important; max-width:180px !important; width:auto !important; height:auto !important; margin:0 0 10px !important; object-fit:contain !important; padding:0 !important;
+}
+html[data-theme="light"] #partners .ab-card :is(h3,h4) { font-family:var(--a-sans) !important; font-size:14px !important; font-weight:500 !important; color:var(--a-ink-2) !important; margin:0 !important; line-height:1.3 !important; }
+html[data-theme="light"] #partners .ab-card::before, html[data-theme="light"] #partners .ab-card::after { display:none !important; }
+html[data-theme="light"] #partners .ab-grid { margin-bottom:32px !important; }
+
+/* links and buttons always paint their text with their own colour (text-fill is inherited, so never let a parent's value leak in) */
+html[data-theme="light"] main :is(a,button):not(#hx):not(#hx2) { -webkit-text-fill-color:currentColor !important; }
+/* Tailwind-filled buttons (bg-indigo-*) join the dark-pill system */
+html[data-theme="light"] main :is(a,button)[class*="bg-indigo-"]:not(#hx):not(#hx2) {
+  background:var(--a-ink) !important; background-image:none !important; color:var(--a-ivory) !important; border-radius:999px !important; box-shadow:none !important;
+}
+html[data-theme="light"] main :is(a,button)[class*="bg-indigo-"]:not(#hx):not(#hx2):hover { background:var(--a-ink-2) !important; transform:none !important; }
+/* dark quote / callout boxes keep their dark look: make their small grey lines readable */
+html[data-theme="light"] main :is([style*="background:#0F172A"],[style*="background: #0F172A"],[style*="background:#0f172a"]) :is(div,span,cite,small):not(#hx):not(#hx2) { color:#C9D3DD !important; }
+
+/* ---- Founder / co-founder cards: more compact, larger photo ---- */
+html[data-theme="light"] .hopn-pleaders { max-width:760px; gap:20px; }
+html[data-theme="light"] .hopn-person--lead { flex:0 1 350px; padding:22px 24px 20px; }
+html[data-theme="light"] .hopn-person--lead .hopn-person-photo { width:164px; height:164px; margin-bottom:14px; box-shadow:0 0 0 6px var(--p-tagbg); }
+html[data-theme="light"] .hopn-person--lead .hopn-person-tag { margin-bottom:8px; }
+html[data-theme="light"] .hopn-person--lead .hopn-person-name { font-size:21px; margin-bottom:4px; }
+html[data-theme="light"] .hopn-person--lead .hopn-person-role { font-size:14px; margin-bottom:8px; line-height:1.45; }
+html[data-theme="light"] .hopn-person--lead .hopn-person-bio { font-size:14px; line-height:1.55; -webkit-line-clamp:4; margin-bottom:10px; }
+html[data-theme="light"] .hopn-person--lead .hopn-person-link { font-size:13px; }
+
+/* ---- Dark video heroes: small text that was colour-coded for a light page stays readable on the dark scrim ---- */
+html:root[data-theme="light"] main section.hx-hasvideo :is(div,span,p,small,li,b,strong)[style*="color:white"]:not(a *):not(#hx):not(#hx2),
+html:root[data-theme="light"] main section.hx-hasvideo :is(div,span,p,small,li,b,strong)[style*="color: white"]:not(a *):not(#hx):not(#hx2),
+html:root[data-theme="light"] main section.hx-hasvideo :is(div,span,p,small,li,b,strong)[style*="color:#fff"]:not(a *):not(#hx):not(#hx2) { color:#FFFFFF !important; -webkit-text-fill-color:#FFFFFF !important; }
+html:root[data-theme="light"] main section.hx-hasvideo :is(div,span,p,small,li)[style*="color:#94A3B8"]:not(a *):not(#hx):not(#hx2),
+html:root[data-theme="light"] main section.hx-hasvideo :is(div,span,p,small,li)[style*="color:#CBD5E1"]:not(a *):not(#hx):not(#hx2) { color:#D3E6EE !important; -webkit-text-fill-color:#D3E6EE !important; }
+/* filter chips / text links in the hero (e.g. category "All") */
+html:root[data-theme="light"] main section.hx-hasvideo a:not([class*="primary"]):not([class*="btn"]):not([class*="button"]):not([style*="background"]):not(.hopn-link-fade):not(.hopn-bg-brighten):not(.hopn-opacity-btn):not(.hopn-open-product):not(#hx):not(#hx2):not(#hx3) { color:#E3F4FA !important; -webkit-text-fill-color:#E3F4FA !important; border-color:rgba(255,255,255,.5) !important; }
+/* plain text inside a dark video hero defaults to light (zero specificity: anything with its own colour keeps it) */
+:where(html[data-theme="light"] main section.hx-hasvideo) { color:#E3EEF3; }
+html:root[data-theme="light"] main section.hx-hasvideo span[style*="letter-spacing"]:not(#hx):not(#hx2) { text-shadow:0 1px 8px rgba(0,0,0,.45); }
+/* dark quote blocks (Tailwind bg-[#0F172A]): every line inside stays readable */
+html:root[data-theme="light"] main blockquote[class*="bg-[#0F172A]"] :is(div,span,cite,small,p):not(#hx):not(#hx2) { color:#C9D3DD !important; }
