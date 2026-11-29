@@ -207,7 +207,9 @@
         }
       }
       /* Detail pages: show the item's own image as the full-width hero background (same size/look as the list-page video) */
-      if (secHero && isDetailPage && !secHero.classList.contains('hx-hasvideo')) {
+      /* Product / app pages: the admin-uploaded image is a logo or artwork. Keep it whole inside the hero (never stretched into a backdrop). */
+      var keepHeroImg = secHero && secHero.querySelector('.hopn-product-hero-media img, img[data-hopn-contain]');
+      if (secHero && isDetailPage && !keepHeroImg && !secHero.classList.contains('hx-hasvideo')) {
         var himg = secHero.querySelector('img');
         var hsrc = himg && (himg.currentSrc || himg.getAttribute('src'));
         var hmark = document.querySelector('main [data-hopn-hero-image]');
