@@ -317,11 +317,10 @@
 }());
 
 
-/* New design (light theme only): keep the mega dropdown fully on screen. It opens under its own menu item;
+/* New design (both themes): keep the mega dropdown fully on screen. It opens under its own menu item;
    on narrow screens this nudges it sideways just enough so no part is cut off. */
 (function () {
   function clamp(item) {
-    if (document.documentElement.getAttribute('data-theme') !== 'light') { return; }
     var dd = item.querySelector('.hopn-dropdown--mega'); if (!dd) { return; }
     dd.style.marginLeft = '0px';
     var r = dd.getBoundingClientRect(), vw = document.documentElement.clientWidth, m = 16, shift = 0;
