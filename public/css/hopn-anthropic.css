@@ -488,3 +488,6 @@ html[data-theme="dark"] .hopn-dropdown--mega a { color:#3D3D3A !important; -webk
 html[data-theme="dark"] .hopn-dropdown--mega a:hover { background:#F0EEE6 !important; color:#141413 !important; -webkit-text-fill-color:#141413 !important; }
 html[data-theme="dark"] .hopn-dropdown--mega .hopn-dropdown-header { color:#5E5D59 !important; border-color:#E3DFD3 !important; font-size:12px; letter-spacing:0; text-transform:none; font-weight:500; }
 html[data-theme="dark"] .hopn-dropdown--mega a *, html[data-theme="dark"] .hopn-dropdown--mega .hopn-dropdown-header * { color:inherit !important; }
+
+/* Insights category: the empty-state sentence was light grey on ivory (2.4:1) */
+html[data-theme="light"] main .text-center.py-16.text-slate-400:not(#hx) { color:#6B6A64 !important; }

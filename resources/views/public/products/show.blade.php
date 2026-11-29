@@ -32,8 +32,9 @@
     <style>
         .hopn-product-hero-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:56px; align-items:center; }
         .hopn-product-hero-grid.no-media { grid-template-columns:minmax(0,1fr); }
-        .hopn-product-hero-media { display:flex; justify-content:center; align-items:center; }
-        .hopn-product-hero-media img { display:block; width:auto; height:auto; max-width:100%; max-height:480px; object-fit:contain; border:0; border-radius:12px; background:none; }
+        .hopn-hero-logo { width:100%; max-width:460px; aspect-ratio:4/3; margin-inline:auto; padding:28px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#FFFFFF; border:1px solid #D9D5C9; border-radius:20px; box-shadow:0 18px 40px -26px rgba(20,20,19,.35); }
+        html[data-theme="dark"] .hopn-hero-logo { border-color:rgba(255,255,255,.22); box-shadow:0 18px 40px -22px rgba(0,0,0,.7); }
+        .hopn-hero-logo img { display:block; width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; border:0; border-radius:0; background:none; box-shadow:none; padding:0; }
         @media (max-width:860px) { .hopn-product-hero-grid { grid-template-columns:minmax(0,1fr); gap:32px; } }
     </style>
     <section style="position:relative; overflow:hidden; background:#0A0F1E; padding:80px 0 100px;">
@@ -98,8 +99,8 @@
             </div>
           </div>
           @if(!empty($product->hero_image_url))
-          <div class="hopn-product-hero-media">
-              <img src="{{ $product->hero_image_url }}" alt="{{ $product->title_en }}" decoding="async">
+          <div class="hopn-product-hero-media hopn-hero-logo">
+              <img data-hopn-contain="1" src="{{ $product->hero_image_url }}" alt="{{ $product->title_en }}" decoding="async">
           </div>
           @endif
         </div>
@@ -136,7 +137,6 @@
     <section style="padding:80px 0; background:#0A0F1E;">
         <div class="container-shell">
             <div style="text-align:center; margin-bottom:48px;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Features</span>
                 <h2 style="font-size:clamp(24px,4vw,36px); font-weight:800; color:white;">
                     @if($lang === 'ar') المميزات @elseif($lang === 'de') Funktionen @else Key Features @endif
                 </h2>
@@ -163,7 +163,6 @@
     <section style="padding:80px 0; background:#080D1A;">
         <div class="container-shell">
             <div style="text-align:center; margin-bottom:48px;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Use Cases</span>
                 <h2 style="font-size:clamp(24px,4vw,36px); font-weight:800; color:white;">
                     @if($lang === 'ar') حالات الاستخدام @elseif($lang === 'de') Anwendungsfälle @else Use Cases @endif
                 </h2>

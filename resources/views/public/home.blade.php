@@ -807,8 +807,7 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
                 $c=$colors[$loop->index%6];
                 $title=$lang==='ar'&&$product->title_ar?$product->title_ar:($lang==='de'&&$product->title_de?$product->title_de:$product->title_en);
                 $summary=$lang==='ar'&&$product->summary_ar?$product->summary_ar:($lang==='de'&&$product->summary_de?$product->summary_de:($product->summary_en??''));
-                $categories=['Innovation Project Management','AI-Powered Fintech Platform','AI Tools & Certification','AI Governance & Compliance','Sports Performance Analytics','Education–Industry Bridge'];
-                $cat=$categories[$loop->index] ?? 'Platform';
+                $cat=$lang==='ar'&&!empty($product->tagline_ar)?$product->tagline_ar:($lang==='de'&&!empty($product->tagline_de)?$product->tagline_de:($product->tagline_en??''));
             @endphp
             <a href="{{ route('products.show', ['lang'=>$lang,'slug'=>$product->slug]) }}" class="hopn-product-card hopn-lift-card"
                style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,0.06); background:#0A0F1E; border-radius:16px; padding:0; text-decoration:none; position:relative; overflow:hidden;">
@@ -825,7 +824,9 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
                     {{ $product->statusLabel($lang) }}
                 </span>
                 <div style="padding:28px; display:flex; flex-direction:column; flex:1;">
+                @if(!empty($cat))
                 <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:{{ $c }}; margin-bottom:12px; opacity:0.85;">{{ $cat }}</div>
+                @endif
                 <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
                     <div style="font-size:18px; font-weight:800; color:white; letter-spacing:-0.5px;">{{ $title }}</div>
                 </div>

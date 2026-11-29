@@ -35,7 +35,6 @@
     <section style="padding:60px 0; background:#080D1A;">
         <div class="container-shell">
             <div style="text-align:center; margin-bottom:40px;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Use Cases</span>
                 <h2 style="font-size:clamp(22px,3vw,32px); font-weight:800; color:white;">
                     @if($lang === 'ar') حالات الاستخدام @elseif($lang === 'de') Anwendungsfälle @else Use Cases @endif
                 </h2>
@@ -58,7 +57,6 @@
     <section style="padding:60px 0; background:#0A0F1E;">
         <div class="container-shell">
             <div style="text-align:center; margin-bottom:40px;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Related</span>
                 <h2 style="font-size:clamp(22px,3vw,32px); font-weight:800; color:white;">
                     @if($lang === 'ar') الخدمات ذات الصلة @elseif($lang === 'de') Verwandte Dienste @else Related Services @endif
                 </h2>

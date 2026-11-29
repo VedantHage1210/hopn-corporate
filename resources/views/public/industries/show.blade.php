@@ -38,7 +38,6 @@
     <section style="padding:60px 0; background:#080D1A;">
         <div class="container-shell">
             <div style="max-width:800px; margin:0 auto;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Challenges</span>
                 <h2 style="font-size:clamp(22px,3vw,32px); font-weight:800; color:white; margin-bottom:16px;">
                     @if($lang === 'ar') التحديات @elseif($lang === 'de') Herausforderungen @else Industry Challenges @endif
                 </h2>
@@ -53,7 +52,6 @@
     <section style="padding:60px 0; background:#0A0F1E;">
         <div class="container-shell">
             <div style="max-width:800px; margin:0 auto;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Solutions</span>
                 <h2 style="font-size:clamp(22px,3vw,32px); font-weight:800; color:white; margin-bottom:16px;">
                     @if($lang === 'ar') الحلول @elseif($lang === 'de') Lösungen @else HOPn Solutions @endif
                 </h2>
@@ -68,7 +66,6 @@
     <section style="padding:60px 0; background:#080D1A;">
         <div class="container-shell">
             <div style="max-width:800px; margin:0 auto;">
-                <span style="display:inline-block; font-size:11px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#8FB8CC; margin-bottom:12px;">Use Cases</span>
                 <h2 style="font-size:clamp(22px,3vw,32px); font-weight:800; color:white; margin-bottom:16px;">
                     @if($lang === 'ar') حالات الاستخدام @elseif($lang === 'de') Anwendungsfälle @else Use Cases @endif
                 </h2>
