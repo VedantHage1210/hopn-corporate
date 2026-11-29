@@ -32,10 +32,11 @@
     <style>
         .hopn-product-hero-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:56px; align-items:center; }
         .hopn-product-hero-grid.no-media { grid-template-columns:minmax(0,1fr); }
-        .hopn-product-hero-media img { display:block; width:100%; height:auto; max-height:480px; object-fit:contain; border:0; border-radius:12px; background:none; }
+        .hopn-product-hero-media { display:flex; justify-content:center; align-items:center; }
+        .hopn-product-hero-media img { display:block; width:auto; height:auto; max-width:100%; max-height:480px; object-fit:contain; border:0; border-radius:12px; background:none; }
         @media (max-width:860px) { .hopn-product-hero-grid { grid-template-columns:minmax(0,1fr); gap:32px; } }
     </style>
-    <section class="hopn-hero hx-hasvideo" style="position:relative; overflow:hidden; background:#0A0F1E; padding:80px 0 100px;">
+    <section style="position:relative; overflow:hidden; background:#0A0F1E; padding:80px 0 100px;">
         <div class="hopn-contours" aria-hidden="true"></div>
         <div class="container-shell hopn-product-hero-grid {{ empty($product->hero_image_url) ? 'no-media' : '' }}" style="position:relative; z-index:10;">
           <div>

@@ -10,10 +10,11 @@
     <style>
         .hopn-app-hero-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr); gap:56px; align-items:center; }
         .hopn-app-hero-grid.no-media { grid-template-columns:minmax(0,1fr); max-width:800px; }
-        .hopn-app-hero-media img { display:block; width:100%; height:auto; max-height:420px; object-fit:contain; border:0; border-radius:12px; background:none; }
+        .hopn-app-hero-media { display:flex; justify-content:center; align-items:center; }
+        .hopn-app-hero-media img { display:block; width:auto; height:auto; max-width:100%; max-height:420px; object-fit:contain; border:0; border-radius:12px; background:none; }
         @media (max-width:860px) { .hopn-app-hero-grid { grid-template-columns:minmax(0,1fr); gap:32px; } }
     </style>
-    <section class="hopn-hero hx-hasvideo" style="background:#030712; padding:80px 0 80px;">
+    <section style="background:#030712; padding:80px 0 80px;">
         <div class="container-shell hopn-app-hero-grid {{ $app->logo_url ? '' : 'no-media' }}" style="position:relative; z-index:10;">
             <div>
                 <h1 style="font-size:clamp(30px,5vw,52px); font-weight:900; color:white; line-height:1.15; margin:0 0 16px;">{{ $name }}</h1>
