@@ -221,7 +221,9 @@ html:root[data-theme="light"] main section[style*="background:#080D1A"] {
   background:var(--a-ivory) !important; background-image:none !important; border-top:0 !important; border-bottom:0 !important;
 }
 html:root[data-theme="light"] .hopn-homepage section.hx-tint:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero),
-html:root[data-theme="light"] .hopn-homepage section:nth-of-type(even):not(.hx-hero):not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero) { background:var(--a-oat) !important; }
+html:root[data-theme="light"] .hopn-homepage section:nth-of-type(even):not(.hx-hero):not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero):not(.hopn-doc-sec) { background:var(--a-oat) !important; }
+/* Text blocks inside a section (admin-written challenges, solutions, articles) must not get their own page background. */
+html:root[data-theme] main section.hopn-doc-sec:not(#hx):not(#hx2) { background:transparent !important; background-image:none !important; }
 html:root[data-theme="light"] .hx-sec { padding:112px 0; }
 html:root[data-theme="light"] .hopn-homepage section[style*="padding:100px 0"]:not(.hx-vidsec):not(.hx-hasvideo):not(.hx-about-hero) { padding:112px 0 !important; }
 @media (max-width:760px) {
@@ -483,3 +485,6 @@ html[data-theme="dark"] header.sticky { position:sticky !important; top:0 !impor
 
 /* Insights category: the empty-state sentence was light grey on ivory (2.4:1) */
 html[data-theme="light"] main .text-center.py-16.text-slate-400:not(#hx) { color:#6B6A64 !important; }
+
+/* Admin-written text blocks (challenges / solutions): a little air between the intro line and the first titled block */
+html:root[data-theme] .hopn-doc--stack .hopn-doc-lead + .hopn-doc-sec { padding-top:20px; }
