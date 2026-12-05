@@ -488,3 +488,10 @@ html[data-theme="light"] main .text-center.py-16.text-slate-400:not(#hx) { color
 
 /* Admin-written text blocks (challenges / solutions): a little air between the intro line and the first titled block */
 html:root[data-theme] .hopn-doc--stack .hopn-doc-lead + .hopn-doc-sec { padding-top:20px; }
+
+/* ---- Phones: bigger touch areas, no tiny text ---- */
+@media (max-width: 768px) {
+  footer a:not(.hx-footcta):not([aria-label]) { display:inline-block; padding:9px 0; }
+  main a[class*="back"], main a.hopn-back-link { display:inline-flex; align-items:center; min-height:40px; }
+  main span[style*="font-size:10px"], main div[style*="font-size:10px"] { font-size:11px !important; }
+}

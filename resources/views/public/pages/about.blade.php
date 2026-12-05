@@ -93,7 +93,7 @@ html[data-theme="dark"] body main section a.ab-btn:hover{background:#E2F3F9!impo
                 </div>
             </div>
             <div class="hx-mv">
-                <img src="/images/photos/research.jpg" alt="" loading="lazy" decoding="async">
+                <img src="/images/photos/workshop.jpg" alt="" loading="lazy" decoding="async">
                 <div class="hx-mv-body">
                     <div class="hx-num">02</div>
                     <h3>@if($lang==='ar') رؤيتنا @elseif($lang==='de') Unsere Vision @else Our Vision @endif</h3>

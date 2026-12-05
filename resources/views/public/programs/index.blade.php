@@ -50,10 +50,6 @@
                     <img loading="lazy" decoding="async" src="{{ $program->image_url }}" alt="{{ $title }}"
                          style="width:100%; height:100%; display:block; object-fit:cover; transition:transform 0.4s;">
                 </div>
-                @else
-                <div style="height:150px; background:#EEF3F5; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
-                    <div style="position:absolute; width:140%; height:100%; left:-20%; border:1px solid #B9CBD2; border-radius:50%; transform:rotate(-12deg);"></div>
-                </div>
                 @endif
 
                 <div style="padding:24px; display:flex; flex-direction:column; flex:1; gap:12px;">

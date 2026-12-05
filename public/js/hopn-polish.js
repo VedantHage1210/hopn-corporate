@@ -140,9 +140,12 @@
         Array.prototype.forEach.call(g.children, function (c) { if (c.matches(CARD_SEL)) { growMedia(c); } });
       });
     }
+    /* Set to true to bring back the automatic stock photo on cards that have no image of their own. */
+    var AUTO_CARD_PHOTOS = false;
     function enhanceCard(card) {
       if (card.dataset.hxArt) { return; }
       card.dataset.hxArt = '1';
+      if (!AUTO_CARD_PHOTOS) { return; }
       if (NO_BANNER) { return; }
       if (card.closest('.hx-card, header, footer, nav, form, .hopn-homepage section.hx-hero')) { return; }
       if (!card.querySelector('h2, h3, h4')) { return; }
@@ -331,4 +334,31 @@
   function onEnter(e) { var it = e.target && e.target.closest ? e.target.closest('.hopn-nav-item--mega') : null; if (it) { clamp(it); } }
   document.addEventListener('mouseover', onEnter, { passive: true });
   document.addEventListener('focusin', onEnter);
+})();
+
+/* The brand name is "HOPn" (small n) - keep it that way even inside UPPERCASE labels, buttons and badges. */
+(function () {
+  function keepBrandCase() {
+    try {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (n) {
+          if (!n.nodeValue || n.nodeValue.indexOf('HOPn') === -1) { return NodeFilter.FILTER_REJECT; }
+          var p = n.parentElement;
+          if (!p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT|TITLE|OPTION)$/.test(p.tagName)) { return NodeFilter.FILTER_REJECT; }
+          return window.getComputedStyle(p).textTransform === 'uppercase' ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+      var nodes = [];
+      while (walker.nextNode()) { nodes.push(walker.currentNode); }
+      nodes.forEach(function (n) {
+        var parts = n.nodeValue.split('HOPn'), frag = document.createDocumentFragment();
+        parts.forEach(function (t, i) {
+          if (i) { var s = document.createElement('span'); s.style.textTransform = 'none'; s.textContent = 'HOPn'; frag.appendChild(s); }
+          if (t) { frag.appendChild(document.createTextNode(t)); }
+        });
+        n.parentNode.replaceChild(frag, n);
+      });
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', keepBrandCase); } else { keepBrandCase(); }
 })();
