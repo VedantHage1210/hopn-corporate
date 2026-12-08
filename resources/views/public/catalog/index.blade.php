@@ -5,12 +5,6 @@
 <section style="position:relative; overflow:hidden; background:#030712; padding:80px 0 60px;">
 
     <div class="container-shell hopn-reveal" style="position:relative; z-index:10; text-align:center;">
-        <div style="display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(143,184,204,0.3); background:rgba(143,184,204,0.08); border-radius:999px; padding:6px 18px; margin-bottom:24px;">
-            <span style="width:6px; height:6px; border-radius:50%; background:#245B78; display:inline-block;"></span>
-            <span style="font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#8FB8CC;">
-                @if($lang==='ar') الكتالوج @elseif($lang==='de') Katalog @else Product Catalog @endif
-            </span>
-        </div>
         <h1 style="font-size:clamp(32px,5vw,64px); font-weight:900; color:white; letter-spacing:-2px; margin:0 auto 20px; max-width:800px; line-height:1.1;">
             @if($lang==='ar') استكشف منتجاتنا وخدماتنا وبرامجنا
             @elseif($lang==='de') Entdecken Sie unsere Produkte, Services &amp; Programme

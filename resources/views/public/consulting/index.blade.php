@@ -41,8 +41,6 @@
             <div class="card-panel hopn-lift-card" style="padding:0; overflow:hidden;">
                 @if($expert->photo_url)
                 <div style="height:210px; overflow:hidden; background:#EEF3F5;"><img loading="lazy" decoding="async" src="{{ $expert->photo_url }}" alt="{{ $expert->name }}" style="width:100%; height:100%; display:block; object-fit:cover;"></div>
-                @else
-                <div style="height:150px; overflow:hidden; background:#EEF3F5;"><img loading="lazy" decoding="async" src="/images/illustrations/talent.svg" alt="" style="width:100%; height:100%; display:block; object-fit:cover; padding:24px;"></div>
                 @endif
                 <div style="padding:26px;">
                 <a href="{{ route('consulting.expert', ['lang'=>$lang, 'id'=>$expert->id]) }}" style="text-decoration:none;">
