@@ -140,9 +140,9 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Default Meta Description (EN)</label>
-                    <input type="text" name="seo_defaults[description]" value="{{ old('seo_defaults.description', $seo['description'] ?? '') }}" maxlength="160"
+                    <input type="text" name="seo_defaults[description]" value="{{ old('seo_defaults.description', $seo['description'] ?? '') }}" maxlength="1000"
                         class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white">
-                    <p class="text-xs text-slate-500 mt-1">Max 160 characters</p>
+                    <p class="text-xs text-slate-500 mt-1">Up to 1000 characters (search results usually show the first ~160)</p>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Default Meta Title (DE)</label>
@@ -151,7 +151,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Default Meta Description (DE)</label>
-                    <input type="text" name="seo_defaults[description_de]" value="{{ old('seo_defaults.description_de', $seo['description_de'] ?? '') }}" maxlength="160"
+                    <input type="text" name="seo_defaults[description_de]" value="{{ old('seo_defaults.description_de', $seo['description_de'] ?? '') }}" maxlength="1000"
                         class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white">
                 </div>
             </div>

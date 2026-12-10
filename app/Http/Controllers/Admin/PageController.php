@@ -36,7 +36,7 @@ class PageController extends Controller
             'content_de'      => 'nullable|string',
             'content_ar'      => 'nullable|string',
             'seo_title'       => 'nullable|string|max:255',
-            'seo_description' => 'nullable|string|max:500',
+            'seo_description' => 'nullable|string|max:1000',
             'is_landing_page' => 'nullable|boolean',
             'status'          => 'required|in:draft,published,scheduled',
             'scheduled_at'    => 'nullable|date',

@@ -29,9 +29,9 @@ class ProductController extends Controller
             'title_en'      => ['required', 'string', 'max:255'],
             'title_de'      => ['nullable', 'string', 'max:255'],
             'title_ar'      => ['nullable', 'string', 'max:255'],
-            'tagline_en'    => ['nullable', 'string', 'max:500'],
-            'tagline_de'    => ['nullable', 'string', 'max:500'],
-            'tagline_ar'    => ['nullable', 'string', 'max:500'],
+            'tagline_en'    => ['nullable', 'string', 'max:1000'],
+            'tagline_de'    => ['nullable', 'string', 'max:1000'],
+            'tagline_ar'    => ['nullable', 'string', 'max:1000'],
             'slug'          => ['nullable', 'string', 'max:255', 'unique:products,slug'],
             'status'        => ['nullable', 'in:concept,pilot,live'],
             'summary_en'    => ['nullable', 'string'],
@@ -51,7 +51,7 @@ class ProductController extends Controller
             'use_cases_ar'  => ['nullable', 'string'],
             'hero_image_url'=> ['nullable', 'url', 'max:500'],
             'external_url'  => ['nullable', 'url', 'max:500'],
-            'target_audience'=> ['nullable', 'string', 'max:500'],
+            'target_audience'=> ['nullable', 'string', 'max:1000'],
         ]);
 
         $data['slug']         = $data['slug'] ?: Str::slug($data['title_en']);
@@ -83,9 +83,9 @@ class ProductController extends Controller
             'title_en'      => ['required', 'string', 'max:255'],
             'title_de'      => ['nullable', 'string', 'max:255'],
             'title_ar'      => ['nullable', 'string', 'max:255'],
-            'tagline_en'    => ['nullable', 'string', 'max:500'],
-            'tagline_de'    => ['nullable', 'string', 'max:500'],
-            'tagline_ar'    => ['nullable', 'string', 'max:500'],
+            'tagline_en'    => ['nullable', 'string', 'max:1000'],
+            'tagline_de'    => ['nullable', 'string', 'max:1000'],
+            'tagline_ar'    => ['nullable', 'string', 'max:1000'],
             'slug'          => ['nullable', 'string', 'max:255', 'unique:products,slug,'.$item->id],
             'status'        => ['nullable', 'in:concept,pilot,live'],
             'summary_en'    => ['nullable', 'string'],
@@ -105,7 +105,7 @@ class ProductController extends Controller
             'use_cases_ar'  => ['nullable', 'string'],
             'hero_image_url'=> ['nullable', 'url', 'max:500'],
             'external_url'  => ['nullable', 'url', 'max:500'],
-            'target_audience'=> ['nullable', 'string', 'max:500'],
+            'target_audience'=> ['nullable', 'string', 'max:1000'],
         ]);
 
         $data['slug']         = $data['slug'] ?: Str::slug($data['title_en']);

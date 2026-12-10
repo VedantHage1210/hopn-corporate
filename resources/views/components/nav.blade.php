@@ -323,7 +323,16 @@ html:root[data-theme] a.hx-headcta--block { display:flex; justify-content:center
                     <svg :class="sub?'rotate-180':''" style="width:14px;height:14px;transition:transform 0.2s;flex-shrink:0;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                 </button>
                 <div x-show="sub" style="padding-left:20px;">
-                    @foreach($group['items'] as $item)
+                    @php
+                        // Mobile: Solutions shows only the first 5 services + an "All services" link (same pattern as Ventures).
+                        $mobileItems = $group['items'];
+                        if ($group['key'] === 'solutions') {
+                            $mobileItems = array_values(array_filter($group['items'], fn ($i) => ($i['route'] ?? '') !== 'services.index'));
+                            $mobileItems = array_slice($mobileItems, 0, 5);
+                            $mobileItems[] = ['en'=>'All services', 'de'=>'Alle Leistungen', 'ar'=>'كل الخدمات', 'route'=>'services.index'];
+                        }
+                    @endphp
+                    @foreach($mobileItems as $item)
                     <a href="{{ isset($item['href']) ? $item['href'] : route($item['route'], array_merge(['lang'=>$lang], $item['params'] ?? [])) }}"
                        style="display:block; padding:10px 14px; border-radius:8px; color:#CBD5E1; font-size:13px; text-decoration:none;"
                        onmouseover="this.style.color='white'; this.style.background='rgba(255,255,255,0.04)'"

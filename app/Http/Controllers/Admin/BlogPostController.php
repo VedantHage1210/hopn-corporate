@@ -42,9 +42,9 @@ class BlogPostController extends Controller
             'meta_title'          => 'nullable|string|max:255',
             'meta_title_de'       => 'nullable|string|max:255',
             'meta_title_ar'       => 'nullable|string|max:255',
-            'meta_description'    => 'nullable|string|max:500',
-            'meta_description_de' => 'nullable|string|max:500',
-            'meta_description_ar' => 'nullable|string|max:500',
+            'meta_description'    => 'nullable|string|max:1000',
+            'meta_description_de' => 'nullable|string|max:1000',
+            'meta_description_ar' => 'nullable|string|max:1000',
             'cover_image_url'     => 'nullable|string|max:500',
         ]);
 
@@ -109,9 +109,9 @@ class BlogPostController extends Controller
             'meta_title'          => 'nullable|string|max:255',
             'meta_title_de'       => 'nullable|string|max:255',
             'meta_title_ar'       => 'nullable|string|max:255',
-            'meta_description'    => 'nullable|string|max:500',
-            'meta_description_de' => 'nullable|string|max:500',
-            'meta_description_ar' => 'nullable|string|max:500',
+            'meta_description'    => 'nullable|string|max:1000',
+            'meta_description_de' => 'nullable|string|max:1000',
+            'meta_description_ar' => 'nullable|string|max:1000',
             'cover_image_url'     => 'nullable|string|max:500',
         ]);
 

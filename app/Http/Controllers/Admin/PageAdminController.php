@@ -33,7 +33,7 @@ class PageAdminController extends Controller
             'content_de'     => 'nullable|string',
             'content_ar'     => 'nullable|string',
             'seo_title'      => 'nullable|string|max:255',
-            'seo_description'=> 'nullable|string|max:500',
+            'seo_description'=> 'nullable|string|max:1000',
         ]);
 
         Page::create([
@@ -84,7 +84,7 @@ class PageAdminController extends Controller
             'content_de'     => 'nullable|string',
             'content_ar'     => 'nullable|string',
             'seo_title'      => 'nullable|string|max:255',
-            'seo_description'=> 'nullable|string|max:500',
+            'seo_description'=> 'nullable|string|max:1000',
         ]);
 
         $page->update([

@@ -47,7 +47,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs text-slate-400 mb-1">Meta Description</label>
-                                <input type="text" name="meta_description{{ $suf }}" value="{{ old('meta_description'.$suf) }}" maxlength="160" form="post-form"
+                                <input type="text" name="meta_description{{ $suf }}" value="{{ old('meta_description'.$suf) }}" maxlength="1000" form="post-form"
                                        class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white">
                             </div>
                         </div>

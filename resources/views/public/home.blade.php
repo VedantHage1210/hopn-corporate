@@ -916,22 +916,47 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
             </h2>
         </div>
            <div class="hopn-reveal" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+            @php
+                // Every card gets its own picture. If two industries use the same image (or one has none), the repeat gets a
+                // matching illustration instead. The real fix is to upload a different image per industry in Admin -> Industries.
+                $fallbackByWord = ['financ'=>'business','bank'=>'business','insur'=>'business','manufactur'=>'manufacturing','industr'=>'manufacturing',
+                    'health'=>'health','life'=>'health','pharma'=>'health','automotive'=>'mobility','mobil'=>'mobility','transport'=>'mobility','logist'=>'mobility',
+                    'energy'=>'energy','sustain'=>'energy','util'=>'energy','educat'=>'education','research'=>'research','universit'=>'education',
+                    'tech'=>'ai','telecom'=>'ai','robot'=>'robotics','retail'=>'business','public'=>'consulting','government'=>'consulting'];
+                $fallbackPool = ['business','manufacturing','health','mobility','energy','education','research','ai','robotics','lab','consulting','digital-twin','talent','startups'];
+                $usedUrls = []; $usedFallbacks = []; $industryImage = [];
+                foreach ($homeIndustries as $ind) {
+                    $url = trim((string) $ind->image_url);
+                    if ($url !== '' && !isset($usedUrls[$url])) { $usedUrls[$url] = true; $industryImage[$ind->id] = $url; }
+                }
+                foreach ($homeIndustries as $ind) {
+                    if (isset($industryImage[$ind->id])) { continue; }
+                    $haystack = strtolower($ind->slug . ' ' . $ind->name);
+                    $pick = null;
+                    foreach ($fallbackByWord as $word => $file) {
+                        if (str_contains($haystack, $word) && !isset($usedFallbacks[$file])) { $pick = $file; break; }
+                    }
+                    if (!$pick) {
+                        foreach ($fallbackPool as $file) { if (!isset($usedFallbacks[$file])) { $pick = $file; break; } }
+                    }
+                    $pick = $pick ?: 'business';
+                    $usedFallbacks[$pick] = true;
+                    $industryImage[$ind->id] = '/images/illustrations/' . $pick . '.svg';
+                }
+            @endphp
             @foreach($homeIndustries as $industry)
                 <a href="{{ route('industries.show', ['lang'=>$lang,'slug'=>$industry->slug]) }}" class="hopn-industry-card hopn-lift-card"
-                 style="display:flex; flex-direction:column; padding:32px 28px; background:#050A14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:start; text-decoration:none; position:relative; overflow:hidden; min-height:360px;">
-                @if($industry->image_url)
-                <img loading="lazy" decoding="async" src="{{ $industry->image_url }}" alt="{{ $industry->name }}"
-                     style="width:calc(100% + 56px); height:170px; margin:-32px -28px 24px; border-radius:0; object-fit:cover; background:#FFFFFF; display:block;">
-                 @else
-                 <div class="hx-art" aria-hidden="true">
-                     <img loading="lazy" decoding="async" src="{{ $hxImg($hxArt($industry->name . ' ' . $industry->slug, $loop->index)) }}" alt="">
-                 </div>
-                @endif
+                 style="display:flex; flex-direction:column; padding:0; background:#050A14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:start; text-decoration:none; position:relative; overflow:hidden; min-height:360px;">
+                <div style="height:200px; overflow:hidden; background:#EEF3F5; flex:none;">
+                    <img loading="lazy" decoding="async" src="{{ $industryImage[$industry->id] }}" alt="{{ $industry->name }}" style="width:100%; height:100%; display:block; object-fit:cover;">
+                </div>
+                <div style="padding:28px; display:flex; flex-direction:column; flex:1;">
                   <div style="font-size:20px; font-weight:700; color:#CBD5E1; margin-bottom:10px;">{{ $industry->name }}</div>
                  @if($industry->description)
                   <p style="font-size:13px; line-height:1.7; color:#94A3B8; margin:0 0 20px; flex:1;">{{ Str::limit($industry->description, 110) }}</p>
                  @endif
                   <span style="font-size:13px; font-weight:700; color:#8FB8CC;">@if($lang==='ar') اعرف المزيد @elseif($lang==='de') Mehr erfahren @else Learn more @endif →</span>
+                </div>
             </a>
             @endforeach
         </div>
@@ -945,54 +970,68 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
 </section>
 @endif
 
-{{-- 7. PARTNERS: moving card carousel (original spec: "Carousel + grid, admin-controlled").
+{{-- 7. PARTNERS: moving logo strip under Industries.
         Shows partners marked "Verified" in the admin panel. While none is verified yet, all visible partners are shown,
         so the section is never empty on a fresh install. Pauses on hover and stops moving when the visitor prefers reduced motion. --}}
 @php
-    $stripPartners = $partners->where('verified', true);
-    $stripPartners = $stripPartners->values();
+    $stripPartners = $partners->where('verified', true)->values();
+    if ($stripPartners->isEmpty()) { $stripPartners = $partners->values(); }
 @endphp
 @if($stripPartners->count() > 0)
 <style>
-    .hopn-partners { --pt-line:rgba(255,255,255,0.12); --pt-ink:#E2E8F0; --pt-bg:rgba(255,255,255,0.03); }
-    html[data-theme="light"] .hopn-partners { --pt-line:#D7DEE3; --pt-ink:#172331; --pt-bg:#FFFFFF; }
-    .hopn-partner-marquee { overflow:visible; }
-    .hopn-partner-track { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; padding:4px 0; }
-    .hopn-partner-item { display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-width:0; min-height:300px; padding:32px 28px; border:1px solid var(--pt-line); background:var(--pt-bg); border-radius:14px; }
-    .hopn-partner-item img { height:150px; width:100%; max-width:none; object-fit:contain; display:block; background:#FFFFFF; border-radius:8px; padding:18px; }
-    .hopn-partner-item span { font-size:20px; font-weight:700; color:var(--pt-ink); text-align:start; }
-    .hopn-partner-item p { font-size:13px; line-height:1.7; color:var(--pt-ink); opacity:.75; margin:0; }
-    .hopn-partner-item a { font-size:13px; font-weight:700; color:#245B78; text-decoration:none; margin-top:auto; }
-    @media (max-width:640px) { .hopn-partner-track { grid-template-columns:1fr; } .hopn-partner-item img { height:130px; } }
+    .hp-strip { --hp-ink:#E2E8F0; --hp-muted:#94A3B8; --hp-tile:#FFFFFF; --hp-link:#8FB8CC; --hp-line:rgba(255,255,255,0.12); }
+    html[data-theme="light"] .hp-strip { --hp-ink:#172331; --hp-muted:#5B6B78; --hp-link:#245B78; --hp-line:#D7DEE3; }
+    .hp-marquee { position:relative; overflow:hidden; padding:6px 0;
+        -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+                mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%); }
+    .hp-track { display:flex; align-items:center; gap:18px; width:max-content; animation:hpScroll var(--hp-duration,40s) linear infinite; }
+    .hp-marquee:hover .hp-track, .hp-marquee:focus-within .hp-track { animation-play-state:paused; }
+    .hp-tile { flex:0 0 auto; width:168px; height:84px; display:flex; align-items:center; justify-content:center; padding:14px 20px; box-sizing:border-box;
+        background:var(--hp-tile); border:1px solid var(--hp-line); border-radius:12px; text-decoration:none; overflow:hidden;
+        transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    a.hp-tile:hover { transform:translateY(-2px); border-color:#245B78; box-shadow:0 8px 20px rgba(23,35,49,.12); }
+    .hp-tile img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; }
+    .hp-tile span { font-size:14px; font-weight:700; color:#172331; text-align:center; line-height:1.25; }
+    @keyframes hpScroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    [dir="rtl"] .hp-track { animation-direction:reverse; }
+    @media (max-width:640px) { .hp-tile { width:136px; height:72px; padding:12px 16px; } .hp-track { gap:12px; } }
+    @media (prefers-reduced-motion: reduce) {
+        .hp-marquee { -webkit-mask-image:none; mask-image:none; overflow-x:auto; }
+        .hp-track { animation:none; }
+        .hp-dup { display:none; }
+    }
 </style>
-<section class="hopn-partners" style="padding:72px 0; background:#030712; border-top:1px solid rgba(255,255,255,0.04); border-bottom:1px solid rgba(255,255,255,0.04);">
+<section class="hopn-partners hp-strip" style="padding:72px 0; background:#030712; border-top:1px solid rgba(255,255,255,0.04); border-bottom:1px solid rgba(255,255,255,0.04);">
     <div class="container-shell">
         <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:28px;">
             <div>
-                <span style="font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#94A3B8; display:block; margin-bottom:10px;">
+                <span style="font-size:11px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--hp-muted); display:block; margin-bottom:10px;">
                     @if($lang==='ar') الشركاء @elseif($lang==='de') Partner @else Partners @endif
                 </span>
-                <h2 style="font-size:clamp(24px,3vw,34px); font-weight:800; color:white; letter-spacing:-0.5px; margin:0;">
+                <h2 style="font-size:clamp(24px,3vw,34px); font-weight:800; color:var(--hp-ink); letter-spacing:-0.5px; margin:0;">
                     @if($lang==='ar') جهات نعمل معها @elseif($lang==='de') Organisationen, mit denen wir arbeiten @else Organisations we work with @endif
                 </h2>
             </div>
-            <a href="{{ route('partners.index', ['lang'=>$lang]) }}" style="font-size:14px; font-weight:600; color:#8FB8CC; text-decoration:none;">
-                @if($lang==='ar') جميع الشركاء @elseif($lang==='de') Alle Partner @else All partners @endif →
+            <a href="{{ route('partners.index', ['lang'=>$lang]) }}" style="font-size:14px; font-weight:600; color:var(--hp-link); text-decoration:none;">
+                @if($lang==='ar') عرض الشركاء @elseif($lang==='de') Partner ansehen @else View partners @endif →
             </a>
         </div>
     </div>
-    <div class="hopn-partner-marquee">
-        <div class="hopn-partner-track">
-            @foreach($stripPartners as $partner)
-                    <div class="hopn-partner-item">
+    <div class="hp-marquee" style="--hp-duration:{{ max(24, $stripPartners->count() * 4) }}s;">
+        <div class="hp-track">
+            @foreach([false, true] as $isDuplicate)
+                @foreach($stripPartners as $partner)
+                    @php $tag = $partner->url ? 'a' : 'div'; @endphp
+                    <{{ $tag }} class="hp-tile {{ $isDuplicate ? 'hp-dup' : '' }}"
+                        @if($partner->url) href="{{ $partner->url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $partner->name }}" @endif
+                        @if($isDuplicate) aria-hidden="true" @if($partner->url) tabindex="-1" @endif @endif>
                         @if($partner->logo)
-                        <img loading="lazy" decoding="async" src="{{ $partner->logo }}" alt="{{ $partner->name }}">
+                            <img loading="lazy" decoding="async" src="{{ $partner->logo }}" alt="{{ $isDuplicate ? '' : $partner->name }}">
+                        @else
+                            <span>{{ $partner->name }}</span>
                         @endif
-                        <span>{{ $partner->name }}</span>
-                        @php $partnerDescription = $lang==='de' && $partner->description_de ? $partner->description_de : ($lang==='ar' && $partner->description_ar ? $partner->description_ar : $partner->description_en); @endphp
-                        @if($partnerDescription)<p>{{ Str::limit($partnerDescription, 105) }}</p>@endif
-                        @if($partner->url)<a href="{{ $partner->url }}" target="_blank" rel="noopener noreferrer">@if($lang==='ar') الملف @elseif($lang==='de') Profil @else View profile @endif →</a>@endif
-                    </div>
+                    </{{ $tag }}>
+                @endforeach
             @endforeach
         </div>
     </div>
