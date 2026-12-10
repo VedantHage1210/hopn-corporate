@@ -60,7 +60,7 @@
             <a href="{{ route('services.show', ['lang'=>$lang,'slug'=>$service->slug]) }}" class="hopn-lift-card hopn-reveal"
                style="display:flex; flex-direction:column; border:1px solid rgba(255,255,255,0.06); background:#0A0F1E; border-radius:16px; padding:0; text-decoration:none; position:relative; overflow:hidden;">
                 @if($service->hero_image)
-                <div style="height:210px; overflow:hidden; background:#EEF3F5;"><img loading="lazy" decoding="async" src="{{ $service->hero_image }}" alt="{{ $svcTitle }}" style="width:100%; height:100%; display:block; object-fit:cover;"></div>
+                <div style="height:210px; overflow:hidden; background:#EEF3F5;"><img loading="lazy" decoding="async" src="{{ \App\Support\ImageUrl::sharp($service->hero_image, 1000) }}" @if($set = \App\Support\ImageUrl::srcset($service->hero_image, [600, 900, 1200])) srcset="{{ $set }}" sizes="(max-width:760px) 100vw, 420px" @endif alt="{{ $svcTitle }}" style="width:100%; height:100%; display:block; object-fit:cover;"></div>
                 @endif
                 <div style="padding:28px; display:flex; flex-direction:column; flex:1;">
                 <h3 style="font-size:18px; font-weight:700; color:white; margin-bottom:10px; line-height:1.3;">{{ $svcTitle }}</h3>
