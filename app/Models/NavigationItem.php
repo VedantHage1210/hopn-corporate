@@ -50,6 +50,18 @@ class NavigationItem extends Model
         if ($this->page_id && $this->page) {
             return route('pages.show', ['lang' => $lang, 'slug' => $this->page->slug]);
         }
-        return $this->url ?? '#';
+        $url = $this->url ?? '#';
+
+        // Admin-typed internal links such as "/services/consulting" have no language prefix and would 404
+        // (all public pages live under /en, /de or /ar). Add the current language in that case.
+        if (is_string($url)
+            && str_starts_with($url, '/')
+            && !str_starts_with($url, '//')
+            && !preg_match('#^/(en|de|ar)(/|$|\?|\#)#', $url)
+            && !preg_match('#^/(storage|sitemap\.xml|robots\.txt|admin|login|register|logout|forgot-password|reset-password|dashboard|profile)(/|$|\?|\#)#', $url)) {
+            $url = '/' . $lang . ($url === '/' ? '' : $url);
+        }
+
+        return $url;
     }
 }

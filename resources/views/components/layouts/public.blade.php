@@ -601,6 +601,8 @@
     <link rel="stylesheet" href="/css/hopn-contrast.css?v={{ @filemtime(public_path('css/hopn-contrast.css')) ?: 1 }}">
     {{-- New warm-editorial design (applies to the LIGHT theme only; dark theme untouched). Keep LAST. Remove this line to revert. --}}
     <link rel="stylesheet" href="/css/hopn-anthropic.css?v={{ @filemtime(public_path('css/hopn-anthropic.css')) ?: 1 }}">
+    {{-- Clearer videos/images + partner logo containment. Keep AFTER hopn-anthropic.css. --}}
+    <link rel="stylesheet" href="/css/hopn-clarity.css?v={{ @filemtime(public_path('css/hopn-clarity.css')) ?: 1 }}">
     <script src="/js/hopn-motion.js?v={{ @filemtime(public_path('js/hopn-motion.js')) ?: 1 }}" defer></script>
 </head>
 <body @if($lang === 'ar') style="direction:rtl;" @endif>

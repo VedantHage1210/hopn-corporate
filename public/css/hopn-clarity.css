@@ -1,0 +1,91 @@
+/* HOPn clarity pass: clearer background videos and card images.
+   Loaded LAST in layouts/public.blade.php. Remove that <link> line to revert. */
+
+/* 1. Background videos: lighter scrims so the footage is actually visible, text stays readable */
+html[data-theme="light"] .hx-scrim {
+  background: radial-gradient(ellipse 60% 68% at 50% 50%, rgba(244,248,247,.58) 0%, rgba(244,248,247,.26) 55%, rgba(244,248,247,0) 100%);
+}
+html[data-theme="dark"] .hx-scrim {
+  background: radial-gradient(ellipse 60% 68% at 50% 50%, rgba(3,8,18,.52) 0%, rgba(3,8,18,.24) 55%, rgba(3,8,18,0) 100%);
+}
+html[data-theme="light"] main .hx-hero2:not(.hx-hero) .hx-scrim {
+  background: radial-gradient(ellipse 56% 74% at 50% 52%, rgba(246,249,248,.66) 0%, rgba(246,249,248,.30) 48%, rgba(246,249,248,0) 100%);
+}
+html[data-theme="dark"] main .hx-hero2:not(.hx-hero) .hx-scrim {
+  background: radial-gradient(ellipse 56% 74% at 50% 52%, rgba(3,8,18,.56) 0%, rgba(3,8,18,.28) 48%, rgba(3,8,18,0) 100%);
+}
+html:root[data-theme] .hopn-homepage section.hx-hero .hx-scrim {
+  background: linear-gradient(90deg, rgba(6,26,39,.70) 0%, rgba(8,40,58,.38) 40%, rgba(10,58,82,0) 100%),
+              linear-gradient(180deg, rgba(6,26,39,.12) 0%, transparent 35%, rgba(6,26,39,.28) 100%);
+}
+html:root[data-theme] .hopn-homepage section.hx-about-hero .hx-scrim {
+  background: linear-gradient(90deg, rgba(6,26,39,.74) 0%, rgba(8,40,58,.40) 46%, rgba(10,58,82,0) 100%) !important;
+}
+
+/* 2. Video + poster are full strength and sharp */
+.hx-bgvideo { opacity: 1 !important; filter: none !important; mix-blend-mode: normal !important; image-rendering: auto; }
+
+/* 3. Card images: no dimming gradient, no blur from scale-up on hover */
+.hx-art::after { background: linear-gradient(to top, rgba(6,26,39,.12), transparent 45%) !important; }
+.hx-art img { image-rendering: auto; backface-visibility: hidden; }
+main a:hover > .hx-art img, main .hopn-lift-card:hover > .hx-art img { transform: scale(1.03); }
+
+/* 4. Partner logos never leave their card */
+.hx-partner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+/* ==========================================================================
+   5. Mobile + tablet + "Desktop site" mode on phones
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+main h1, main h2, main h3, main p, main li, main a { overflow-wrap: break-word; }
+main img, main video, main iframe, main svg { max-width: 100%; }
+
+/* Tablets and phones in "Desktop site" mode (about 700-1100px wide): wide multi-column grids get 2 columns, lopsided splits stack */
+@media (max-width: 1100px) {
+  main [style*="grid-template-columns:repeat(4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 900px) {
+  main [style*="grid-template-columns:repeat(3"],
+  main [style*="grid-template-columns:1fr 1fr 1fr"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  main [style*="grid-template-columns:1.2fr 1fr"],
+  main [style*="grid-template-columns:1fr 1.2fr"],
+  main [style*="grid-template-columns:1.1fr 1fr"],
+  main [style*="grid-template-columns:1fr 1.1fr"],
+  main [style*="grid-template-columns:1.3fr 1fr"],
+  main [style*="grid-template-columns:1fr 1.3fr"],
+  main [style*="grid-template-columns:1.5fr 1fr"],
+  main [style*="grid-template-columns:1fr 1.5fr"],
+  main [style*="grid-template-columns:2fr 1fr"],
+  main [style*="grid-template-columns:1fr 2fr"],
+  main [style*="grid-template-columns:1fr 1fr"] { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; }
+  main [style*="gap:80px"], main [style*="gap:64px"], main [style*="gap:60px"] { gap: 32px !important; }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  main [style*="grid-template-columns:repeat(2"],
+  main [style*="grid-template-columns:repeat(3"],
+  main [style*="grid-template-columns:repeat(4"] { grid-template-columns: minmax(0, 1fr) !important; }
+  main [style*="grid-template-columns:repeat(auto-fit"],
+  main [style*="grid-template-columns:repeat(auto-fill"] { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* Big desktop section spacing is too airy on a phone */
+  main section[style*="padding:80px"], main section[style*="padding:90px"], main section[style*="padding:100px"],
+  main section[style*="padding:110px"], main section[style*="padding:120px"], main section[style*="padding:140px"] {
+    padding-top: 56px !important; padding-bottom: 56px !important;
+  }
+  main h1 { font-size: clamp(30px, 9vw, 40px) !important; line-height: 1.12 !important; letter-spacing: -0.5px !important; }
+  main h2 { font-size: clamp(24px, 7vw, 32px) !important; line-height: 1.18 !important; }
+  .hx-art { height: 190px !important; }
+
+  /* Cards and buttons: fingers, not mouse pointers */
+  main a[class*="btn"], main button[class*="btn"], main a[style*="border-radius:999px"], main a[style*="border-radius:100px"] { min-height: 44px; }
+  /* 16px inputs stop iPhones from zooming into the page when a field is tapped */
+  input, select, textarea { font-size: 16px !important; max-width: 100%; }
+}
+
+/* Hamburger menu: big tap targets, fits the screen, scrolls on its own */
+.hopn-mobile-menu { max-height: calc(100vh - 72px) !important; max-height: calc(100dvh - 72px) !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.hopn-mobile-menu a, .hopn-mobile-menu button { min-height: 44px; display: flex; align-items: center; box-sizing: border-box; }
+.hopn-mobile-menu a.hx-headcta--block { justify-content: center; }
+.hopn-mobile-menu button { justify-content: space-between; }

@@ -147,7 +147,7 @@
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-slate-200">Meta Description (EN)</label>
-                <input type="text" name="meta_description" value="{{ old('meta_description', $item->meta_description ?? '') }}" maxlength="160"
+                <input type="text" name="meta_description" value="{{ old('meta_description', $item->meta_description ?? '') }}" maxlength="1000"
                     class="w-full rounded border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
             </div>
         </div>
@@ -160,7 +160,7 @@
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-slate-200">Meta Description (DE)</label>
-                <input type="text" name="meta_description_de" value="{{ old('meta_description_de', $item->meta_description_de ?? '') }}" maxlength="160"
+                <input type="text" name="meta_description_de" value="{{ old('meta_description_de', $item->meta_description_de ?? '') }}" maxlength="1000"
                     class="w-full rounded border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
             </div>
         </div>
@@ -173,7 +173,7 @@
             </div>
             <div>
                 <label class="mb-1 block text-sm font-medium text-slate-200">Meta Description (AR)</label>
-                <input type="text" name="meta_description_ar" value="{{ old('meta_description_ar', $item->meta_description_ar ?? '') }}" maxlength="160" dir="rtl"
+                <input type="text" name="meta_description_ar" value="{{ old('meta_description_ar', $item->meta_description_ar ?? '') }}" maxlength="1000" dir="rtl"
                     class="w-full rounded border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white">
             </div>
         </div>

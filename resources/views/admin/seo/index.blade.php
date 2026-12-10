@@ -37,18 +37,18 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Default Meta Description (EN)</label>
-                    <textarea name="seo_default_description" rows="3" maxlength="160"
+                    <textarea name="seo_default_description" rows="3" maxlength="1000"
                         class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white">{{ old('seo_default_description', $seoSettings['seo_default_description']) }}</textarea>
-                    <p class="mt-1 text-xs text-slate-500">Recommended: 120–160 characters</p>
+                    <p class="mt-1 text-xs text-slate-500">Up to 1000 characters; the first 120–160 are what search results usually show</p>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Default Meta Description (DE)</label>
-                    <textarea name="seo_default_description_de" rows="3" maxlength="160"
+                    <textarea name="seo_default_description_de" rows="3" maxlength="1000"
                         class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white">{{ old('seo_default_description_de', $seoSettings['seo_default_description_de'] ?? '') }}</textarea>
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-400 mb-1">Default Meta Description (AR)</label>
-                    <textarea name="seo_default_description_ar" rows="3" maxlength="160" dir="rtl"
+                    <textarea name="seo_default_description_ar" rows="3" maxlength="1000" dir="rtl"
                         class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white">{{ old('seo_default_description_ar', $seoSettings['seo_default_description_ar'] ?? '') }}</textarea>
                 </div>
                 <div>

@@ -19,9 +19,9 @@ class WorkshopController extends Controller
             'title_de'           => ['nullable', 'string', 'max:255'],
             'title_ar'           => ['nullable', 'string', 'max:255'],
             'slug'               => ['nullable', 'string', 'max:255', $slugUnique],
-            'tagline_en'         => ['nullable', 'string', 'max:500'],
-            'tagline_de'         => ['nullable', 'string', 'max:500'],
-            'tagline_ar'         => ['nullable', 'string', 'max:500'],
+            'tagline_en'         => ['nullable', 'string', 'max:1000'],
+            'tagline_de'         => ['nullable', 'string', 'max:1000'],
+            'tagline_ar'         => ['nullable', 'string', 'max:1000'],
             'summary_en'         => ['nullable', 'string'],
             'summary_de'         => ['nullable', 'string'],
             'summary_ar'         => ['nullable', 'string'],
@@ -36,12 +36,12 @@ class WorkshopController extends Controller
             'currency'           => ['nullable', 'string', 'max:3'],
             'hero_image_url'     => ['nullable', 'url', 'max:500'],
             'instructor_name'    => ['nullable', 'string', 'max:255'],
-            'instructor_bio'     => ['nullable', 'string', 'max:1000'],
+            'instructor_bio'     => ['nullable', 'string', 'max:2000'],
             'cta_label_en'       => ['nullable', 'string', 'max:255'],
             'cta_label_de'       => ['nullable', 'string', 'max:255'],
             'cta_label_ar'       => ['nullable', 'string', 'max:255'],
             'seo_title'          => ['nullable', 'string', 'max:255'],
-            'seo_description'    => ['nullable', 'string', 'max:500'],
+            'seo_description'    => ['nullable', 'string', 'max:1000'],
         ];
     }
 

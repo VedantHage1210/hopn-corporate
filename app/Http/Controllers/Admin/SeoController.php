@@ -36,9 +36,9 @@ class SeoController extends Controller
             'seo_default_title'          => 'nullable|string|max:255',
             'seo_default_title_de'       => 'nullable|string|max:255',
             'seo_default_title_ar'       => 'nullable|string|max:255',
-            'seo_default_description'    => 'nullable|string|max:500',
-            'seo_default_description_de' => 'nullable|string|max:500',
-            'seo_default_description_ar' => 'nullable|string|max:500',
+            'seo_default_description'    => 'nullable|string|max:1000',
+            'seo_default_description_de' => 'nullable|string|max:1000',
+            'seo_default_description_ar' => 'nullable|string|max:1000',
             'seo_og_image'               => 'nullable|string|max:500',
             'robots_txt'                 => 'nullable|string|max:5000',
         ]);
