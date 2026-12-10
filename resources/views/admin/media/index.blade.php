@@ -67,6 +67,8 @@
                     <td class="px-3 py-3 text-slate-400 text-xs">{{ $asset->created_at->format('d M Y') }}</td>
                     <td class="px-3 py-3 flex gap-3 items-center">
                         <a href="{{ $asset->path }}" target="_blank" class="text-slate-400 hover:text-white">View</a>
+                        <button type="button" class="text-emerald-300 hover:text-emerald-200"
+                            onclick="navigator.clipboard.writeText(@js($asset->path)).then(() => { this.textContent = 'Copied!'; setTimeout(() => this.textContent = 'Copy URL', 1500); })">Copy URL</button>
                         <a href="{{ route('admin.media-assets.edit', $asset) }}" class="text-indigo-300 hover:text-indigo-200">Edit</a>
                         <form method="POST" action="{{ route('admin.media-assets.destroy', $asset) }}" class="inline-block">
                             @csrf @method('DELETE')
