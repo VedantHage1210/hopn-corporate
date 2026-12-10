@@ -40,7 +40,7 @@
           </div>
           @if($service->hero_image)
           <div style="height:320px; overflow:hidden; border:1px solid rgba(255,255,255,.16); border-radius:12px; background:#111827;">
-              <img loading="eager" decoding="async" src="{{ $service->hero_image }}" alt="{{ $svcName }}" style="width:100%; height:100%; display:block; object-fit:cover;">
+              <img loading="eager" decoding="async" src="{{ \App\Support\ImageUrl::sharp($service->hero_image, 1600) }}" @if($set = \App\Support\ImageUrl::srcset($service->hero_image)) srcset="{{ $set }}" sizes="(max-width:760px) 100vw, 700px" @endif alt="{{ $svcName }}" style="width:100%; height:100%; display:block; object-fit:cover;">
           </div>
           @endif
         </div>

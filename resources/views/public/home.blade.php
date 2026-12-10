@@ -760,7 +760,7 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
                style="display:flex; flex-direction:column; padding:32px 28px; background:#050A14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-decoration:none; position:relative; overflow:hidden; min-height:200px;">
                 @if($service->hero_image)
                 <div style="height:120px; margin:-32px -28px 24px; overflow:hidden;">
-                    <img loading="lazy" decoding="async" src="{{ $service->hero_image }}" alt="{{ $service->name }}" style="width:100%; height:100%; object-fit:cover; display:block;">
+                    <img loading="lazy" decoding="async" src="{{ \App\Support\ImageUrl::sharp($service->hero_image, 1000) }}" @if($set = \App\Support\ImageUrl::srcset($service->hero_image, [600, 900, 1200])) srcset="{{ $set }}" sizes="(max-width:760px) 100vw, 420px" @endif alt="{{ $service->name }}" style="width:100%; height:100%; object-fit:cover; display:block;">
                 </div>
                 @else
                 <div class="hx-art" style="height:150px; margin:-32px -28px 24px;">
@@ -945,18 +945,21 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
                 }
             @endphp
             @foreach($homeIndustries as $industry)
-                <a href="{{ route('industries.show', ['lang'=>$lang,'slug'=>$industry->slug]) }}" class="hopn-industry-card hopn-lift-card"
-                 style="display:flex; flex-direction:column; padding:0; background:#050A14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-align:start; text-decoration:none; position:relative; overflow:hidden; min-height:360px;">
-                <div style="height:200px; overflow:hidden; background:#EEF3F5; flex:none;">
-                    <img loading="lazy" decoding="async" src="{{ $industryImage[$industry->id] }}" alt="{{ $industry->name }}" style="width:100%; height:100%; display:block; object-fit:cover;">
+            {{-- Same markup and classes as the Services cards above, so both sections look and behave identically. --}}
+            <a href="{{ route('industries.show', ['lang'=>$lang,'slug'=>$industry->slug]) }}" class="hopn-service-card hopn-lift-card"
+               style="display:flex; flex-direction:column; padding:32px 28px; background:#050A14; border:1px solid rgba(255,255,255,0.08); border-radius:14px; text-decoration:none; position:relative; overflow:hidden; min-height:200px;">
+                <div style="height:150px; margin:-32px -28px 24px; overflow:hidden;">
+                    <img loading="lazy" decoding="async" src="{{ $industryImage[$industry->id] }}" alt="{{ $industry->name }}" style="width:100%; height:100%; object-fit:cover; display:block;">
                 </div>
-                <div style="padding:28px; display:flex; flex-direction:column; flex:1;">
-                  <div style="font-size:20px; font-weight:700; color:#CBD5E1; margin-bottom:10px;">{{ $industry->name }}</div>
-                 @if($industry->description)
-                  <p style="font-size:13px; line-height:1.7; color:#94A3B8; margin:0 0 20px; flex:1;">{{ Str::limit($industry->description, 110) }}</p>
-                 @endif
-                  <span style="font-size:13px; font-weight:700; color:#8FB8CC;">@if($lang==='ar') اعرف المزيد @elseif($lang==='de') Mehr erfahren @else Learn more @endif →</span>
-                </div>
+                <h3 style="font-size:16px; font-weight:700; color:white; margin-bottom:8px; line-height:1.3;">
+                    @if($lang==='ar'&&$industry->name_ar) {{ $industry->name_ar }}
+                    @elseif($lang==='de'&&$industry->name_de) {{ $industry->name_de }}
+                    @else {{ $industry->name }} @endif
+                </h3>
+                <p style="font-size:13px; color:#94A3B8; line-height:1.6; margin-bottom:16px; flex:1;">{{ Str::limit(($lang==='ar'&&$industry->description_ar?$industry->description_ar:($lang==='de'&&$industry->description_de?$industry->description_de:$industry->description))??'', 100) }}</p>
+                <span style="font-size:13px; font-weight:600; color:#8FB8CC;">
+                    @if($lang==='ar') اقرأ المزيد @elseif($lang==='de') Mehr lesen @else Learn more @endif →
+                </span>
             </a>
             @endforeach
         </div>
