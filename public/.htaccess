@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Always hand /storage/* to Laravel (see the storage.fallback route in routes/web.php).
+    # Some hosts answer "403 Forbidden" for files behind the public/storage symlink; this skips the symlink completely.
+    RewriteRule ^storage/ index.php [L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
