@@ -38,7 +38,7 @@ Route::get('/storage/{path}', function (string $path) {
     }
     $disk = \Illuminate\Support\Facades\Storage::disk('public');
     abort_unless($disk->exists($path), 404);
-    return response()->file($disk->path($path));
+    return response()->file($disk->path($path), ['Cache-Control' => 'public, max-age=604800']);
 })->where('path', '.*')->name('storage.fallback');
 
 

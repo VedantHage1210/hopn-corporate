@@ -30,8 +30,9 @@ html:root[data-theme] .hopn-homepage section.hx-about-hero .hx-scrim {
 .hx-art img { image-rendering: auto; backface-visibility: hidden; }
 main a:hover > .hx-art img, main .hopn-lift-card:hover > .hx-art img { transform: scale(1.03); }
 
-/* 4. Partner logos never leave their card */
-.hx-partner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+/* 4. Partner logos: always on a white plate (light AND dark theme) so dark logos stay visible, and never leave their card */
+.hx-partner-logo { background: #FFFFFF !important; border-bottom: 1px solid #E3E9ED !important; }
+.hx-partner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; opacity: 1 !important; filter: none !important; mix-blend-mode: normal !important; }
 
 /* ==========================================================================
    5. Mobile + tablet + "Desktop site" mode on phones
@@ -89,3 +90,59 @@ main img, main video, main iframe, main svg { max-width: 100%; }
 .hopn-mobile-menu a, .hopn-mobile-menu button { min-height: 44px; display: flex; align-items: center; box-sizing: border-box; }
 .hopn-mobile-menu a.hx-headcta--block { justify-content: center; }
 .hopn-mobile-menu button { justify-content: space-between; }
+
+/* ==========================================================================
+   6. Video hero sections: same generous height on every page (research, labs, collaborate, ...), like Programs
+   Only affects the first section of a page that has a background video. Tall heroes (Programs, About) stay as they are.
+   ========================================================================== */
+main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) {
+  min-height: 600px;
+  min-height: clamp(480px, 70vh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) > .container-shell { width: 100%; box-sizing: border-box; }
+main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) .hx-bgvideo { object-fit: cover; object-position: center; }
+
+/* Phones and small tablets */
+@media (max-width: 900px) {
+  main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) {
+    min-height: 520px;
+    min-height: clamp(440px, 68svh, 620px);
+  }
+}
+@media (max-width: 560px) {
+  main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) {
+    min-height: 460px;
+    min-height: clamp(420px, 72svh, 560px);
+  }
+}
+
+/* ==========================================================================
+   7. Video heroes on phones and small tablets (up to 820px): the whole video is visible in a normal 16:9 frame at the top,
+      the title and text sit underneath on the dark-teal hero background. Nothing is cropped or zoomed in.
+   ========================================================================== */
+@media (max-width: 820px) {
+  main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) {
+    display: block;
+    min-height: 0;
+    padding-top: 0 !important;
+    padding-bottom: 48px !important;
+    background-color: #0B3549 !important;
+  }
+  main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) > .hx-bgvideo {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+  }
+  main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) > .hx-scrim { display: none !important; }
+  main section.hx-hero2.hx-hasvideo:not(.hx-hero):not(.hx-about-hero):not(.hx-detail-bg) > .container-shell { padding-top: 32px; }
+}

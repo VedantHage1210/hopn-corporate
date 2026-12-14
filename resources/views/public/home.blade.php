@@ -1025,7 +1025,7 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
             @foreach([false, true] as $isDuplicate)
                 @foreach($stripPartners as $partner)
                     @php $tag = $partner->url ? 'a' : 'div'; @endphp
-                    <{{ $tag }} class="hp-tile {{ $isDuplicate ? 'hp-dup' : '' }}"
+                    <{{ $tag }} class="hp-tile {{ $isDuplicate ? 'hp-dup' : '' }}" data-logo-plate
                         @if($partner->url) href="{{ $partner->url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $partner->name }}" @endif
                         @if($isDuplicate) aria-hidden="true" @if($partner->url) tabindex="-1" @endif @endif>
                         @if($partner->logo)
@@ -1039,6 +1039,11 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
         </div>
     </div>
 </section>
+@endif
+@if($stripPartners->count() > 0)
+@push('scripts')
+<script src="/js/hopn-logo-plate.js?v=1" defer></script>
+@endpush
 @endif
 
 @if($featuredStartups->count() > 0 || $featuredInvestors->count() > 0)

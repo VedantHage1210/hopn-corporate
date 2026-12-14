@@ -68,7 +68,7 @@ $categoryColors = [
                     @foreach($items as $item)
                     <div class="hopn-lift-card hx-partner" style="border:1px solid rgba(255,255,255,0.06); background:#0A0F1E; border-radius:14px; padding:0 28px 28px; display:flex; flex-direction:column; align-items:flex-start; gap:14px; text-align:start; transition:all 0.25s; overflow:hidden; min-height:330px;">
                         @if($item->logo)
-                        <div class="hx-partner-logo" style="height:170px; width:calc(100% + 56px); margin:0 -28px 8px; padding:28px 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#FFFFFF; border-bottom:1px solid #E3E9ED;">
+                        <div class="hx-partner-logo" data-logo-plate style="height:170px; width:calc(100% + 56px); margin:0 -28px 8px; padding:28px 36px; box-sizing:border-box; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#FFFFFF; border-bottom:1px solid #E3E9ED;">
                             <img loading="lazy" decoding="async" src="{{ $item->logo }}" alt="{{ $item->name }}" style="max-width:100% !important; max-height:100% !important; width:auto !important; height:auto !important; object-fit:contain !important; display:block; transform:none !important;">
                         </div>
                         @endif
@@ -122,4 +122,7 @@ $categoryColors = [
     </div>
 </section>
 
+@push('scripts')
+<script src="/js/hopn-logo-plate.js?v=1" defer></script>
+@endpush
 </x-layouts.public>

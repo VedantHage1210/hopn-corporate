@@ -60,6 +60,8 @@
     else if (P(/\/engineering/)) { MODE = { rules: ENG_RULES, pool: ENG_POOL }; }
 
     /* ---- page videos: one different clip per page ---- */
+    /* Optional portrait clips for phones: name -> file. Empty on purpose: phones show the normal 16:9 clip in a full frame. */
+    var MOBILE_VIDEO = {};
     var HERO_VIDEO = [
       [/\/digital-twins/, 'twin-data'], [/\/engineering/, 'team-whiteboard'], [/\/products/, 'product-review'], [/\/apps/, 'coworking'],
       [/\/catalog/, 'data-dashboard'], [/\/innovation/, 'office-wide'], [/\/programs/, 'lecture-hall'], [/\/training/, 'training-audience'],
@@ -204,6 +206,7 @@
           v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
           v.setAttribute('disablepictureinpicture', ''); v.poster = '/videos/' + name + '.jpg';
           v.setAttribute('data-src', '/videos/' + name + '.mp4');
+          if (MOBILE_VIDEO[name]) { v.setAttribute('data-src-m', MOBILE_VIDEO[name]); }   /* portrait clip for phones held upright */
           secHero.insertBefore(v, secHero.firstChild);
           var sc = document.createElement('div'); sc.className = 'hx-scrim'; sc.setAttribute('aria-hidden', 'true'); v.after(sc);
           secHero.classList.add('hx-hasvideo');
@@ -243,10 +246,13 @@
          At most the visible ones are decoded, so scrolling stays smooth. */
       var vids = document.querySelectorAll('video.hx-bgvideo');
       function startVideo(v) {
-        /* Phones and data-saver mode keep the light poster image: no 1-2 MB video download or decoding while scrolling */
-        if ((navigator.connection && navigator.connection.saveData) || (window.matchMedia && window.matchMedia('(max-width: 820px)').matches)) { return; }
+        /* Videos now play on phones and tablets too (the clips are small, about 0.3-1.7 MB).
+           Only visitors who switched on the browser's Data Saver keep the light poster image. */
+        if (navigator.connection && navigator.connection.saveData) { return; }
         if (!v.dataset.loaded) {
           var u = v.getAttribute('data-src');
+          var um = v.getAttribute('data-src-m');
+          if (um && window.matchMedia && window.matchMedia('(max-width: 820px) and (orientation: portrait)').matches) { u = um; }
           if (u) { var so = document.createElement('source'); so.src = u; so.type = 'video/mp4'; v.appendChild(so); v.load(); }
           v.dataset.loaded = '1';
         }
