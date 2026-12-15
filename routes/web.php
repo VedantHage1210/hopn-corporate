@@ -42,10 +42,8 @@ Route::get('/storage/{path}', function (string $path) {
 })->where('path', '.*')->name('storage.fallback');
 
 
-Route::get('/', function() {
-    $lang = request()->getPreferredLanguage(['en', 'de', 'ar']) ?? 'en';
-    return redirect('/' . $lang);
-})->name('root');
+// The home page of the English site is served at "/" by App\Http\Middleware\EnglishWithoutPrefix (it is handled as /en internally).
+
 
 Route::prefix('{lang}')
     ->whereIn('lang', ['en', 'de', 'ar'])
@@ -202,24 +200,3 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
-
-// Links typed without a language prefix (for example /services/consulting-services or /about) used to give a 404,
-// because every public page lives under /en, /de or /ar. If the same path exists with a language prefix, forward there.
-Route::fallback(function (\Illuminate\Http\Request $request) {
-    $path = '/' . ltrim($request->path(), '/');
-    $first = explode('/', trim($path, '/'))[0] ?? '';
-
-    if (!in_array($first, ['en', 'de', 'ar', 'admin', 'storage', 'api'], true) && $request->isMethod('GET')) {
-        $lang = $request->getPreferredLanguage(['en', 'de', 'ar']) ?? 'en';
-        $candidate = '/' . $lang . ($path === '/' ? '' : $path);
-        try {
-            app('router')->getRoutes()->match(\Illuminate\Http\Request::create($candidate, 'GET'));
-            $query = $request->getQueryString();
-            return redirect($candidate . ($query ? '?' . $query : ''), 301);
-        } catch (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e) {
-            // no matching page in any language: fall through to the normal 404
-        }
-    }
-
-    abort(404);
-});

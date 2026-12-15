@@ -52,14 +52,18 @@ class NavigationItem extends Model
         }
         $url = $this->url ?? '#';
 
-        // Admin-typed internal links such as "/services/consulting" have no language prefix and would 404
-        // (all public pages live under /en, /de or /ar). Add the current language in that case.
-        if (is_string($url)
-            && str_starts_with($url, '/')
-            && !str_starts_with($url, '//')
-            && !preg_match('#^/(en|de|ar)(/|$|\?|\#)#', $url)
-            && !preg_match('#^/(storage|sitemap\.xml|robots\.txt|admin|login|register|logout|forgot-password|reset-password|dashboard|profile)(/|$|\?|\#)#', $url)) {
-            $url = '/' . $lang . ($url === '/' ? '' : $url);
+        if (is_string($url) && str_starts_with($url, '/') && !str_starts_with($url, '//')) {
+            // English pages have clean URLs: an old "/en/services" link becomes "/services".
+            if (preg_match('#^/en(/|$|\?|\#)#', $url)) {
+                $url = substr($url, 3);
+                $url = ($url === '' || $url[0] !== '/') ? '/' . $url : $url;
+            }
+            // German / Arabic: an internal link typed without a language prefix gets the current language.
+            elseif ($lang !== 'en'
+                && !preg_match('#^/(de|ar)(/|$|\?|\#)#', $url)
+                && !preg_match('#^/(storage|sitemap\.xml|robots\.txt|admin|login|register|logout|forgot-password|reset-password|dashboard|profile)(/|$|\?|\#)#', $url)) {
+                $url = '/' . $lang . ($url === '/' ? '' : $url);
+            }
         }
 
         return $url;

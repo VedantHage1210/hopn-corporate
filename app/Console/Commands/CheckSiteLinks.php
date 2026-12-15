@@ -21,19 +21,20 @@ class CheckSiteLinks extends Command
     {
         $lang = in_array($this->option('lang'), ['en', 'de', 'ar'], true) ? $this->option('lang') : 'en';
         $urls = [];
+        $pre = $lang === 'en' ? '' : '/' . $lang;
 
         foreach (['', '/about', '/team', '/services', '/apply-as-a-company', '/collaborate', '/project-brief', '/catalog', '/programs',
                   '/products', '/case-studies', '/apps', '/events', '/industries', '/innovation', '/insights', '/newsroom', '/investors',
                   '/startups', '/partners', '/careers', '/contact', '/research', '/labs', '/consulting', '/engineering', '/digital-twins',
                   '/training', '/workshops', '/legal/impressum', '/legal/privacy-policy', '/legal/cookie-policy', '/security'] as $p) {
-            $urls["/{$lang}{$p}"] = 'static page';
+            $urls[($pre . $p) ?: '/'] = 'static page';
         }
 
-        $add = function (string $label, string $model, string $segment, string $column = 'slug', array $where = ['is_published' => true]) use (&$urls, $lang) {
+        $add = function (string $label, string $model, string $segment, string $column = 'slug', array $where = ['is_published' => true]) use (&$urls, $pre) {
             try {
                 if (!class_exists($model)) { return; }
                 foreach ($model::query()->where($where)->pluck($column) as $value) {
-                    if ($value) { $urls["/{$lang}/{$segment}/{$value}"] = $label; }
+                    if ($value) { $urls["{$pre}/{$segment}/{$value}"] = $label; }
                 }
             } catch (\Throwable $e) {
                 $this->warn("skipped {$label}: " . $e->getMessage());
@@ -48,7 +49,7 @@ class CheckSiteLinks extends Command
         $add('case study',        \App\Models\CaseStudy::class,        'case-studies');
         try {
             foreach (\App\Models\Page::published()->pluck('slug') as $value) {
-                if ($value) { $urls["/{$lang}/page/{$value}"] = 'page'; }
+                if ($value) { $urls["{$pre}/page/{$value}"] = 'page'; }
             }
         } catch (\Throwable $e) {
             $this->warn('skipped page: ' . $e->getMessage());

@@ -25,8 +25,12 @@ class HandleRedirects
             return Redirect::where('is_active', true)->get(['id', 'from_url', 'to_url', 'http_status']);
         });
 
-        $match = $redirects->first(function ($redirect) use ($path) {
-            return rtrim($redirect->from_url, '/') === rtrim($path, '/');
+        // English pages are served internally as /en/...; admins write the clean address (/services/x), so compare both.
+        $cleanPath = preg_match('#^/en(/|$)#', $path) ? (substr($path, 3) ?: '/') : $path;
+
+        $match = $redirects->first(function ($redirect) use ($path, $cleanPath) {
+            $from = rtrim($redirect->from_url, '/');
+            return $from === rtrim($path, '/') || $from === rtrim($cleanPath, '/');
         });
 
         if ($match) {

@@ -80,7 +80,7 @@
                 <div x-show="linkType === 'url'" x-cloak class="md:col-span-2">
                     <label class="block text-xs font-semibold text-slate-400 mb-1">URL</label>
                     <input type="text" name="url" value="{{ old('url', $item->url ?? '') }}"
-                        placeholder="/en/services"
+                        placeholder="/services"
                         class="w-full rounded-lg bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white font-mono">
                 </div>
 
