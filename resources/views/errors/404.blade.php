@@ -58,13 +58,13 @@
 
             {{-- Actions --}}
             <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:64px;">
-                <a href="/{{ $lang ?? 'en' }}"
+                <a href="{{ url('/' . ($lang ?? 'en')) }}"
                    style="display:inline-flex; align-items:center; gap:8px; padding:14px 32px; border-radius:10px; background:#245B78; color:white; font-size:15px; font-weight:600; text-decoration:none; transition:all 0.2s;"
                    onmouseover="this.style.transform='translateY(-2px)'"
                    onmouseout="this.style.transform='translateY(0)'">
                     @if($lang==='ar') العودة للرئيسية @elseif($lang==='de') Zur Startseite @else Go Home @endif
                 </a>
-                <a href="/{{ $lang ?? 'en' }}/contact"
+                <a href="{{ url('/' . ($lang ?? 'en') . '/contact') }}"
                    style="display:inline-flex; align-items:center; gap:8px; padding:14px 32px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.04); color:white; font-size:15px; font-weight:600; text-decoration:none; transition:all 0.2s;"
                    onmouseover="this.style.background='rgba(255,255,255,0.08)'"
                    onmouseout="this.style.background='rgba(255,255,255,0.04)'">
@@ -81,7 +81,7 @@
                     ['en'=>'Careers','de'=>'Karriere','ar'=>'وظائف','url'=>'/careers'],
                     ['en'=>'Events','de'=>'Events','ar'=>'الفعاليات','url'=>'/events'],
                 ] as $link)
-                <a href="/{{ $lang ?? 'en' }}{{ $link['url'] }}"
+                <a href="{{ url('/' . ($lang ?? 'en') . $link['url']) }}"
                    style="padding:8px 16px; border-radius:8px; font-size:13px; font-weight:600; color:#475569; border:1px solid rgba(255,255,255,0.06); text-decoration:none; transition:all 0.2s;"
                    onmouseover="this.style.color='white'; this.style.borderColor='rgba(255,255,255,0.2)'"
                    onmouseout="this.style.color='#475569'; this.style.borderColor='rgba(255,255,255,0.06)'">
