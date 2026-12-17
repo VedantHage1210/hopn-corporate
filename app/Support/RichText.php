@@ -33,6 +33,47 @@ class RichText
         return (string) $converter->convert($markdown);
     }
 
+    /** Section titles that admins often type as a plain line, without the "## " in front. */
+    private const PLAIN_HEADINGS = [
+        'what we offer', 'our approach', 'our process', 'how we work', 'what you get', 'who we work with',
+        'was wir anbieten', 'unser angebot', 'unser ansatz', 'unsere vorgehensweise',
+        'ما نقدمه', 'ماذا نقدم', 'نهجنا', 'منهجنا',
+    ];
+
+    /** Headings whose following lines are a list, one item per line. */
+    private const LIST_HEADINGS = ['what we offer', 'what you get', 'was wir anbieten', 'unser angebot', 'ما نقدمه', 'ماذا نقدم'];
+
+    /**
+     * Add the missing Markdown to plain text: known heading lines become "## Heading" and the lines
+     * under a list heading become bullets. Text that already has "##" headings or is HTML is not touched.
+     */
+    private static function addPlainHeadings(string $markdown): string
+    {
+        if (preg_match('/^##\s|<(p|h[1-6]|ul|ol|li|div|br)\b/mi', $markdown)) {
+            return $markdown;
+        }
+
+        $out = [];
+        $inList = false;
+        foreach (explode("\n", $markdown) as $line) {
+            $text = trim($line);
+            $key = mb_strtolower(rtrim(trim($text, '*'), ': '));
+
+            if (in_array($key, self::PLAIN_HEADINGS, true)) {
+                array_push($out, '', '## ' . rtrim(trim($text, '*'), ': '), '');
+                $inList = in_array($key, self::LIST_HEADINGS, true);
+                continue;
+            }
+
+            if ($inList && $text !== '' && ! preg_match('/^([-*+]|\d+[.)])\s/', $text)) {
+                $line = '- ' . preg_replace('/^[•·●]\s*/u', '', $text);
+            }
+            $out[] = $line;
+        }
+
+        return implode("\n", $out);
+    }
+
     /**
      * Split a body into an optional lead plus "##" sections.
      *
@@ -47,6 +88,8 @@ class RichText
         if ($markdown === '') {
             return ['lead' => '', 'sections' => []];
         }
+
+        $markdown = self::addPlainHeadings($markdown);
 
         $parts = preg_split('/^##\s+(.+?)\s*$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE);
 
