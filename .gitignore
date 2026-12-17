@@ -16,4 +16,4 @@ Dockerfile
 docker-compose.yml
 DOCKER.md
 .dockerignore
-docker/
+docker/node_modules 
