@@ -56,7 +56,7 @@
         <h2 class="rs-h2">@if($lang==='ar') شركاء أكاديميون @elseif($lang==='de') Akademische Partner @else Academic Partners @endif</h2>
         <div style="display:flex; flex-wrap:wrap; gap:36px; justify-content:center; align-items:center;">
             @foreach($academicPartners as $partner)
-            <a href="{{ $partner->website_url ?: '#' }}" @if($partner->website_url) target="_blank" rel="noopener" @endif style="display:flex; align-items:center; gap:10px; text-decoration:none;">
+            <a href="{{ \App\Support\LinkGuard::external($partner->website_url) ?: '#' }}" @if($partner->website_url) target="_blank" rel="noopener" @endif style="display:flex; align-items:center; gap:10px; text-decoration:none;">
                 @if($partner->logo_url)
                 <img loading="lazy" decoding="async" src="{{ $partner->logo_url }}" alt="{{ $partner->name }}" style="height:32px; width:auto; object-fit:contain;">
                 @else

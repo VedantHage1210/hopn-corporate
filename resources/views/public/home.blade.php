@@ -398,7 +398,7 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
     };
     $hxVideo = function ($name, $eager = false) {
         $attrs = $eager ? 'autoplay preload="auto"' : 'preload="none"';
-        return '<video class="hx-bgvideo" ' . $attrs . ' muted loop playsinline poster="/videos/' . $name . '.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="/videos/' . $name . '.mp4" type="video/mp4"></video><div class="hx-scrim" aria-hidden="true"></div>';
+        return '<video class="hx-bgvideo" ' . $attrs . ' muted loop playsinline poster="/videos/' . $name . '.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture><source src="/media/video/' . $name . '.mp4" type="video/mp4"></video><div class="hx-scrim" aria-hidden="true"></div>';
     };
 @endphp
 <section class="hx-hero hx-host hopn-hero-section">
@@ -1026,7 +1026,7 @@ html[data-theme="dark"] .hopn-homepage > section:not(:first-child)::after { bord
                 @foreach($stripPartners as $partner)
                     @php $tag = $partner->url ? 'a' : 'div'; @endphp
                     <{{ $tag }} class="hp-tile {{ $isDuplicate ? 'hp-dup' : '' }}" data-logo-plate
-                        @if($partner->url) href="{{ $partner->url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $partner->name }}" @endif
+                        @if($partner->url) href="{{ \App\Support\LinkGuard::external($partner->url) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $partner->name }}" @endif
                         @if($isDuplicate) aria-hidden="true" @if($partner->url) tabindex="-1" @endif @endif>
                         @if($partner->logo)
                             <img loading="lazy" decoding="async" src="{{ $partner->logo }}" alt="{{ $isDuplicate ? '' : $partner->name }}">

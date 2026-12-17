@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Mail;
 
 class SendUserConfirmationJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, \App\Jobs\Concerns\FailsSoftly;
 
     public int $tries = 3;
     public int $backoff = 60;
@@ -24,7 +24,11 @@ class SendUserConfirmationJob implements ShouldQueue
 
     public function handle(): void
     {
-        Mail::to($this->leadData['email'])->send(new UserConfirmationMail($this->leadData, $this->formType));
+        try {
+            Mail::to($this->leadData['email'])->send(new UserConfirmationMail($this->leadData, $this->formType));
+        } catch (\Throwable $e) {
+            $this->failSoftly($e, 'SendUserConfirmationJob', ['form_type' => $this->formType, 'lead_email' => $this->leadData['email'] ?? null]);
+        }
     }
 
     public function failed(\Throwable $exception): void

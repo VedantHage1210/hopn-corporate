@@ -20,7 +20,9 @@ class UserConfirmationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Thank you for contacting HOPn',
+            subject: str_contains(explode(':', $this->formType)[0], 'application')
+                ? 'We have received your application – HOPn'
+                : 'Thank you for contacting HOPn',
         );
     }
 

@@ -22,13 +22,13 @@
         @endif
         <div style="display:flex; flex-wrap:wrap; gap:14px;">
             @if($page->t('cta1_label', $lang))
-            <a href="{{ $page->cta1_url ?: route('contact.index', ['lang'=>$lang]) }}"
+            <a href="{{ \App\Support\LinkGuard::internal($page->cta1_url, $lang, 'contact.index') }}"
                style="display:inline-flex; padding:13px 28px; border-radius:10px; background:#245B78; color:white; font-weight:700; font-size:14px; text-decoration:none;">
                 {{ $page->t('cta1_label', $lang) }}
             </a>
             @endif
             @if($page->t('cta2_label', $lang))
-            <a href="{{ $page->cta2_url ?: route('contact.index', ['lang'=>$lang]) }}" class="hopn-btn-secondary"
+            <a href="{{ \App\Support\LinkGuard::internal($page->cta2_url, $lang, 'contact.index') }}" class="hopn-btn-secondary"
                style="display:inline-flex; align-items:center; gap:6px; padding:13px 28px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.75); background:rgba(255,255,255,0.14); color:#fff; font-weight:600; font-size:14px; text-decoration:none;">
                 {{ $page->t('cta2_label', $lang) }} →
             </a>
@@ -129,13 +129,13 @@
         @if($page->t('final_subtitle', $lang))<p style="color:#94A3B8; font-size:14px; line-height:1.7; max-width:600px; margin:0 auto 28px;">{{ $page->t('final_subtitle', $lang) }}</p>@endif
         <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center;">
             @if($page->t('final_cta1_label', $lang))
-            <a href="{{ $page->final_cta1_url ?: route('contact.index', ['lang'=>$lang]) }}"
+            <a href="{{ \App\Support\LinkGuard::internal($page->final_cta1_url, $lang, 'contact.index') }}"
                style="display:inline-flex; padding:13px 28px; border-radius:10px; background:#245B78; color:white; font-weight:700; font-size:14px; text-decoration:none;">
                 {{ $page->t('final_cta1_label', $lang) }}
             </a>
             @endif
             @if($page->t('final_cta2_label', $lang))
-            <a href="{{ $page->final_cta2_url ?: route('contact.index', ['lang'=>$lang]) }}" class="hopn-btn-secondary"
+            <a href="{{ \App\Support\LinkGuard::internal($page->final_cta2_url, $lang, preg_match('/service|leistung|خدم/i', (string) $page->t('final_cta2_label', $lang)) ? 'services.index' : 'contact.index') }}" class="hopn-btn-secondary"
                style="display:inline-flex; align-items:center; padding:13px 28px; border-radius:10px; border:1.5px solid rgba(255,255,255,0.75); background:rgba(255,255,255,0.14); color:#fff; font-weight:600; font-size:14px; text-decoration:none;">
                 {{ $page->t('final_cta2_label', $lang) }}
             </a>

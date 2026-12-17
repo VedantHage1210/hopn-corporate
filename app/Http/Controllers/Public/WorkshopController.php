@@ -82,13 +82,15 @@ class WorkshopController extends Controller
                              . "Participants: {$data['participants']}\n"
                              . 'Preferred format: ' . ($data['preferred_format'] ?? 'Not specified') . "\n"
                              . 'Preferred date: ' . ($data['preferred_date'] ?? 'Not specified')
-                             . ($data['message'] ? "\n\nNote: " . $data['message'] : ''),
+                             . (!empty($data['message']) ? "\n\nNote: " . $data['message'] : ''),
             'source_url'   => $data['source_url'],
             'utm_source'   => $data['utm_source'],
             'utm_medium'   => $data['utm_medium'],
             'utm_campaign' => $data['utm_campaign'],
             'status'       => 'new',
         ]);
+
+        $this->sendBookingMails($data, 'workshop-booking', 'Workshop: ' . $workshop->title_en);
 
         if ($request->expectsJson()) {
             return response()->json(['message' => 'Your workshop booking request has been received!']);
@@ -97,5 +99,25 @@ class WorkshopController extends Controller
         return redirect()
             ->route('workshops.show', ['lang' => $lang, 'slug' => $workshop->slug])
             ->with('status', 'Thanks — your booking request has been received. Our team will reach out shortly.');
+    }
+
+    /** Confirmation to the visitor and notice to the team. A mail problem never breaks the booking. */
+    private function sendBookingMails(array $data, string $type, string $subjectLine): void
+    {
+        $mail = [
+            'name'    => $data['name'],
+            'email'   => $data['email'],
+            'phone'   => $data['phone'] ?? null,
+            'company' => $data['company'] ?? null,
+            'message' => trim($subjectLine . "\n\n" . ($data['message'] ?? '')),
+        ];
+
+        foreach ([\App\Jobs\SendAdminNotificationJob::class, \App\Jobs\SendUserConfirmationJob::class] as $job) {
+            try {
+                $job::dispatchAfterResponse($mail, $type);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error('Booking email failed', ['job' => $job, 'error' => $e->getMessage()]);
+            }
+        }
     }
 }

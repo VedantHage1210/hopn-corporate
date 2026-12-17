@@ -4,7 +4,7 @@
     
 {{-- HERO --}}
 <section class="hx-about-hero hx-host hx-hasvideo">
-    <video class="hx-bgvideo" muted loop playsinline preload="none" poster="/videos/about-team.jpg" data-src="/videos/about-team.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+    <video class="hx-bgvideo" muted loop playsinline preload="none" poster="/videos/about-team.jpg" data-src="/media/video/about-team.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
     <div class="hx-scrim" aria-hidden="true"></div>
     <div class="container-shell hopn-reveal">
         <div class="hx-badge"><i aria-hidden="true"></i><span>@if($lang==='ar') عن HOPn @elseif($lang==='de') Über HOPn @else About HOPn @endif</span></div>
@@ -352,7 +352,7 @@ html[data-theme="dark"] body main section a.ab-btn:hover{background:#E2F3F9!impo
 
 {{-- CONTACT --}}
 <section class="hx-host hx-vidsec ab-sec" id="contact" style="padding:110px 0; position:relative; overflow:hidden;">
-    <video class="hx-bgvideo" preload="none" muted loop playsinline poster="/videos/partners-meeting.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="/videos/partners-meeting.mp4"></video>
+    <video class="hx-bgvideo" preload="none" muted loop playsinline poster="/videos/partners-meeting.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture data-src="/media/video/partners-meeting.mp4"></video>
     <div class="hx-scrim" aria-hidden="true"></div>
     <div class="container-shell hopn-reveal hx-vidhead" style="position:relative; z-index:10; text-align:center;">
         <h2 style="font-size:clamp(30px,4.4vw,56px); font-weight:800; letter-spacing:-1px; margin:0 0 16px;">@if($lang==='ar') تواصل معنا @elseif($lang==='de') Kontakt @else Contact @endif</h2>

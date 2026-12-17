@@ -36,19 +36,30 @@
         <h2>Thank you, {{ $leadData['name'] ?? 'there' }}!</h2>
 
         @php
+            // Form types sometimes carry a detail after a colon, e.g. "training-application: Data Analytics".
+            $base   = trim(explode(':', $formType)[0]);
+            $detail = trim(explode(':', $formType, 2)[1] ?? '');
+            $label  = ucwords(str_replace('-', ' ', $base)) . ($detail !== '' ? ' — ' . $detail : '');
             $messages = [
                 'contact'              => "We've received your message and one of our team members will get back to you within 1–2 business days.",
                 'proposal'             => "Your proposal request has been received. Our team will review your requirements and prepare a tailored response within 2–3 business days.",
                 'partner-inquiry'      => "We're excited about your interest in partnering with HOPn. Our partnerships team will reach out to you shortly.",
                 'training-application' => "Your training application has been submitted. We'll review it and contact you soon with next steps.",
+                'service-application'  => "Your company application has been received. We reply within five working days.",
+                'project-brief'        => "Your project brief has been received. Our team will review it and get back to you shortly.",
+                'research-collaboration' => "Your research collaboration request has been received. Our research team will contact you soon.",
+                'startup-application'  => "Your startup application has been received. We will review it and contact you with next steps.",
+                'event-registration'   => "Your event registration has been received. We will send you further details soon.",
+                'book-call'            => "Your call request has been received. We will contact you shortly to confirm a time.",
+                'investor-deck-request' => "Your request for the investor deck has been received. We will send it to you shortly.",
             ];
         @endphp
 
-        <p>{{ $messages[$formType] ?? "We've received your submission and will be in touch soon." }}</p>
+        <p>{{ $messages[$base] ?? "We've received your submission and will be in touch soon." }}</p>
 
         <div class="highlight-box">
             <p>Your submission reference:</p>
-            <p><strong>{{ $leadData['name'] }} — {{ ucwords(str_replace('-', ' ', $formType)) }}</strong></p>
+            <p><strong>{{ $leadData['name'] }} — {{ $label }}</strong></p>
             <p style="margin-top:8px;">Submitted: {{ now()->format('d M Y, H:i') }}</p>
         </div>
 

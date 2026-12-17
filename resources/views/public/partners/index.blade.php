@@ -80,7 +80,7 @@ $categoryColors = [
                         <p style="font-size:13px; color:#CBD5E1; line-height:1.7; max-width:none; margin:0;">{{ Str::limit($desc, 105) }}</p>
                         @endif
                         @if($item->url)
-                        <a href="{{ $item->url }}" target="_blank"
+                        <a href="{{ \App\Support\LinkGuard::external($item->url) }}" target="_blank"
                            class="hopn-link-fade-in" style="font-size:13px; color:{{ $catColor }}; text-decoration:none; opacity:0.9; margin-top:auto; font-weight:700;">
                             @if($lang==='ar') زيارة @elseif($lang==='de') Besuchen @else Visit @endif →
                         </a>

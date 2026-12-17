@@ -34,7 +34,7 @@
         @if($summary)<div style="margin-top:30px;"><x-doc-body variant="stack" :dir="$lang === 'ar' ? 'rtl' : 'ltr'" :body="$summary" /></div>@endif
         <div class="rs-actions">
             @if($publication->pdf_url)<a class="rs-btn" href="{{ $publication->pdf_url }}" target="_blank" rel="noopener">@if($lang==='ar') تحميل PDF @elseif($lang==='de') PDF herunterladen @else Download PDF @endif</a>@endif
-            @if($publication->external_url)<a class="rs-btn rs-btn--ghost" href="{{ $publication->external_url }}" target="_blank" rel="noopener">@if($lang==='ar') المصدر الخارجي @elseif($lang==='de') Externe Quelle @else External source @endif</a>@endif
+            @if($publication->external_url)<a class="rs-btn rs-btn--ghost" href="{{ \App\Support\LinkGuard::external($publication->external_url) }}" target="_blank" rel="noopener">@if($lang==='ar') المصدر الخارجي @elseif($lang==='de') Externe Quelle @else External source @endif</a>@endif
         </div>
     </div>
 </article>

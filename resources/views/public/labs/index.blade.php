@@ -57,7 +57,7 @@
                 </div>
                 @endif
                 @if($item->cta_url)
-                <a href="{{ $item->cta_url }}" style="font-size:13px; font-weight:700; color:{{ $color }}; text-decoration:none;">{{ $cta ?: 'Explore' }} →</a>
+                <a href="{{ \App\Support\LinkGuard::external($item->cta_url) }}" style="font-size:13px; font-weight:700; color:{{ $color }}; text-decoration:none;">{{ $cta ?: 'Explore' }} →</a>
                 @endif
             </div>
             @endforeach
@@ -133,7 +133,7 @@
                 </div>
                 @endif
                 @if($item->cta_url)
-                <a href="{{ $item->cta_url }}" style="font-size:13px; font-weight:700; color:{{ $color }}; text-decoration:none;">{{ $cta ?: 'Explore' }} →</a>
+                <a href="{{ \App\Support\LinkGuard::external($item->cta_url) }}" style="font-size:13px; font-weight:700; color:{{ $color }}; text-decoration:none;">{{ $cta ?: 'Explore' }} →</a>
                 @endif
             </div>
             @endforeach

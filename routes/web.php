@@ -52,6 +52,10 @@ Route::prefix('{lang}')
          
         Route::get('/', [HomeController::class, 'index'])->name('home');
         Route::get('/about', [PageController::class, 'about'])->name('about');
+
+        // Addresses of the old website (still in bookmarks and search results).
+        Route::get('/start', fn (string $lang) => redirect()->route('project-brief.show', ['lang' => $lang], 301));
+        Route::get('/solutions', fn (string $lang) => redirect()->route('services.index', ['lang' => $lang], 301));
         Route::get('/team', [PageController::class, 'team'])->name('team.index');
         Route::get('/research', [\App\Http\Controllers\Public\ResearchController::class, 'index'])->name('research.index');
         Route::get('/research/publication/{id}', [\App\Http\Controllers\Public\ResearchController::class, 'show'])->name('research.publications.show');
@@ -114,6 +118,17 @@ Route::post('/careers/{slug}/apply', [CareerController::class, 'apply'])
         Route::post('/contact', [ContactController::class, 'submit'])
             ->middleware(['throttle:5,1', 'turnstile'])
             ->name('contact.submit');
+
+        // These addresses only accept form submissions (POST). If a button or an old link opens one of them in the browser (GET),
+        // send the visitor to the page that contains the form instead of showing an error.
+        Route::get('/request-proposal', fn (string $lang) => redirect(route('contact.index', ['lang' => $lang]) . '#proposal'));
+        Route::get('/service-application', fn (string $lang) => redirect(route('services.apply', ['lang' => $lang])));
+        Route::get('/book-call', fn (string $lang) => redirect(route('contact.index', ['lang' => $lang])));
+        Route::get('/event-registration', fn (string $lang) => redirect(route('events.index', ['lang' => $lang])));
+        Route::get('/startup-application', fn (string $lang) => redirect(route('startups.index', ['lang' => $lang])));
+        Route::get('/research-collaboration', fn (string $lang) => redirect(route('collaborate.show', ['lang' => $lang])));
+        Route::get('/investors/request-deck', fn (string $lang) => redirect(route('investors.index', ['lang' => $lang])));
+        Route::get('/training-application', fn (string $lang) => redirect(route('programs.index', ['lang' => $lang])));
 
         Route::post('/request-proposal', [LeadController::class, 'proposal'])
             ->middleware(['throttle:5,1', 'turnstile'])
@@ -200,3 +215,25 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Hero videos. Served through Laravel (instead of directly from /videos) because phones ask for videos in pieces ("Range" requests):
+// simple servers such as `php artisan serve` do not answer those, and then the video never starts on a phone.
+Route::get('/media/video/{file}', function (string $file) {
+    $path = public_path('videos/' . $file);
+    abort_unless(is_file($path), 404);
+    return response()->file($path, [
+        'Content-Type'  => 'video/mp4',
+        'Cache-Control' => 'public, max-age=2592000',
+    ]);
+})->where('file', '[A-Za-z0-9_\-]+\.mp4')
+  // a video needs no session, cookies or CSRF: without them the answer can be cached by browsers and CDNs
+  ->withoutMiddleware([
+      \App\Http\Middleware\EncryptCookies::class,
+      \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+      \Illuminate\Session\Middleware\StartSession::class,
+      \App\Http\Middleware\CaptureUtmParameters::class,
+      \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+      \App\Http\Middleware\VerifyCsrfToken::class,
+      \App\Http\Middleware\HandleRedirects::class,
+  ])
+  ->name('media.video');

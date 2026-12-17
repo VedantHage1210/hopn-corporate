@@ -56,7 +56,7 @@ class NewsletterController extends Controller
         // send inline; if SMTP has an issue, log it and still return success
         // rather than surfacing a broken "Something went wrong" to them.
         try {
-            SendNewsletterConfirmationJob::dispatch($data['email'], $confirmUrl, $locale);
+            SendNewsletterConfirmationJob::dispatchAfterResponse($data['email'], $confirmUrl, $locale);
         } catch (\Throwable $e) {
             Log::error('SendNewsletterConfirmationJob dispatch failed', ['error' => $e->getMessage(), 'email' => $data['email']]);
         }

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Mail;
 
 class SendNewsletterConfirmationJob implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, \App\Jobs\Concerns\FailsSoftly;
 
     public int $tries = 3;
     public int $backoff = 60;
@@ -26,7 +26,11 @@ class SendNewsletterConfirmationJob implements ShouldQueue
 
     public function handle(): void
     {
-        Mail::to($this->email)->send(new NewsletterConfirmationMail($this->confirmUrl, $this->locale));
+        try {
+            Mail::to($this->email)->send(new NewsletterConfirmationMail($this->confirmUrl, $this->locale));
+        } catch (\Throwable $e) {
+            $this->failSoftly($e, 'SendNewsletterConfirmationJob', ['email' => $this->email]);
+        }
     }
 
     public function failed(\Throwable $exception): void

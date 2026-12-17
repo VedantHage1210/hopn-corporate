@@ -408,7 +408,7 @@ html:root[data-theme] a.hopn-expert-book:focus-visible{ outline:3px solid #9FE0F
 .hx-partner .hx-art img{ width:100%; height:100%; object-fit:cover; }
 
 /* --- about page --- */
-.hx-about-hero{ position:relative; overflow:hidden; isolation:isolate; min-height:78vh; display:flex; align-items:center; color:#fff; background:linear-gradient(135deg,#061A27,#0B3549 55%,#124D6C); }
+.hx-about-hero{ position:relative; overflow:hidden; isolation:isolate; min-height:min(78vh, 720px); display:flex; align-items:center; color:#fff; background:linear-gradient(135deg,#061A27,#0B3549 55%,#124D6C); }
 .hx-about-hero .hx-bgvideo{ z-index:-3; }
 .hx-about-hero .hx-scrim{ z-index:-2; background:linear-gradient(90deg,rgba(6,26,39,.88) 0%,rgba(8,40,58,.58) 48%,rgba(10,58,82,.12) 100%); }
 [dir="rtl"] .hx-about-hero .hx-scrim{ transform:scaleX(-1); }

@@ -2,7 +2,7 @@
     $lang = request()->route('lang', 'en');
     $name = $lang==='de' ? ($app->name_de ?: $app->name_en) : ($lang==='ar' ? ($app->name_ar ?: $app->name_en) : $app->name_en);
     $tagline = $lang==='de' ? ($app->tagline_de ?: $app->tagline_en) : ($lang==='ar' ? ($app->tagline_ar ?: $app->tagline_en) : $app->tagline_en);
-    $extUrl = $app->external_url;
+    $extUrl = \App\Support\LinkGuard::external($app->external_url);
     if ($extUrl && preg_match('/\.(png|jpe?g|gif|webp|svg|avif)(\?.*)?$/i', $extUrl)) { $extUrl = null; }
     $description = $lang==='de' ? ($app->description_de ?: $app->description_en) : ($lang==='ar' ? ($app->description_ar ?: $app->description_en) : $app->description_en);
 @endphp

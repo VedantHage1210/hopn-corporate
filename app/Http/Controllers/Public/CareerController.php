@@ -84,7 +84,7 @@ class CareerController extends Controller
         ]);
 
         try {
-            \App\Jobs\SendCareerApplicationJob::dispatch([
+            \App\Jobs\SendCareerApplicationJob::dispatchAfterResponse([
                 'name'           => $data['name'],
                 'email'          => $data['email'],
                 'phone'          => $data['phone'] ?? null,
@@ -142,7 +142,7 @@ Lead::create([
         // inline; if SMTP has an issue, log it and still let the submission
         // succeed rather than showing the applicant a broken error page.
         try {
-            \App\Jobs\SendCareerApplicationJob::dispatch([
+            \App\Jobs\SendCareerApplicationJob::dispatchAfterResponse([
                 'name'            => $data['name'],
                 'email'           => $data['email'],
                 'phone'           => $data['phone'] ?? null,

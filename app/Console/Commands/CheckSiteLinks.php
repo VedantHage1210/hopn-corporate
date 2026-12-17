@@ -66,6 +66,24 @@ class CheckSiteLinks extends Command
             $this->warn('skipped navigation items: ' . $e->getMessage());
         }
 
+        // Buttons on the solution pages (Digital Twins, Engineering as a Service, ...): report addresses that lead nowhere.
+        try {
+            foreach (\App\Models\SolutionPage::query()->get() as $sp) {
+                foreach (['cta1_url', 'cta2_url', 'final_cta1_url', 'final_cta2_url'] as $field) {
+                    $typed = trim((string) $sp->{$field});
+                    if ($typed === '' || preg_match('#^(https?:)?//|^(mailto|tel):#i', $typed)) { continue; }
+                    $resolved = \App\Support\LinkGuard::internal($typed, $lang, 'contact.index');
+                    $path = parse_url($resolved, PHP_URL_PATH) ?: '/';
+                    $typedPath = '/' . ltrim(preg_replace('#^/(en|de|ar)(?=/|$)#', '', parse_url($typed, PHP_URL_PATH) ?: $typed), '/');
+                    if (rtrim($path, '/') !== rtrim(($lang === 'en' ? '' : '/' . $lang) . $typedPath, '/')) {
+                        $this->warn("Solution page '{$sp->slug}' → {$field} = {$typed} does not lead to a page. The site now sends visitors to {$path} instead; fix the address in Admin → Solution pages.");
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            $this->warn('skipped solution page buttons: ' . $e->getMessage());
+        }
+
         $bad = 0;
         foreach ($urls as $url => $label) {
             try {

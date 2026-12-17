@@ -10,7 +10,7 @@
 @php $lang = request()->route('lang', 'en'); @endphp
 
 {{-- Hero --}}
-<section style="position:relative; overflow:hidden; background:#030712; min-height:70vh; display:flex; align-items:center;">
+<section style="position:relative; overflow:hidden; background:#030712; min-height:min(70vh, 640px); display:flex; align-items:center;">
 
     <div class="container-shell hopn-reveal" style="position:relative; z-index:10; padding:80px 0; text-align:center;">
         <div style="display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(143,184,204,0.3); background:rgba(143,184,204,0.08); border-radius:999px; padding:6px 18px; margin-bottom:32px;">

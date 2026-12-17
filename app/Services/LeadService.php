@@ -37,18 +37,18 @@ class LeadService
         ]);
 
         // The lead is already saved above — that's the part that must never
-        // fail for the visitor. Email delivery (QUEUE_CONNECTION=sync means
-        // this runs inline, in-request) is best-effort: if SMTP is down or
+        // fail for the visitor. Emails are sent right after the response is delivered (dispatchAfterResponse), so they go out
+        // even when no queue worker is running on the server. Email delivery is best-effort: if SMTP is down or
         // misconfigured, log it and let the form submission still succeed
         // instead of showing the visitor a broken "Something went wrong".
         try {
-            SendAdminNotificationJob::dispatch($leadData, $formType);
+            SendAdminNotificationJob::dispatchAfterResponse($leadData, $formType);
         } catch (\Throwable $e) {
             Log::error('SendAdminNotificationJob dispatch failed', ['error' => $e->getMessage(), 'lead_id' => $lead->id]);
         }
 
         try {
-            SendUserConfirmationJob::dispatch($leadData, $formType);
+            SendUserConfirmationJob::dispatchAfterResponse($leadData, $formType);
         } catch (\Throwable $e) {
             Log::error('SendUserConfirmationJob dispatch failed', ['error' => $e->getMessage(), 'lead_id' => $lead->id]);
         }

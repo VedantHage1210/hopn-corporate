@@ -203,9 +203,9 @@
         if (name) {
           var v = document.createElement('video');
           v.className = 'hx-bgvideo'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
-          v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+          v.autoplay = true; v.defaultMuted = true; v.setAttribute('autoplay', ''); v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
           v.setAttribute('disablepictureinpicture', ''); v.poster = '/videos/' + name + '.jpg';
-          v.setAttribute('data-src', '/videos/' + name + '.mp4');
+          v.setAttribute('data-src', '/media/video/' + name + '.mp4');
           if (MOBILE_VIDEO[name]) { v.setAttribute('data-src-m', MOBILE_VIDEO[name]); }   /* portrait clip for phones held upright */
           secHero.insertBefore(v, secHero.firstChild);
           var sc = document.createElement('div'); sc.className = 'hx-scrim'; sc.setAttribute('aria-hidden', 'true'); v.after(sc);
@@ -245,19 +245,34 @@
       /* Videos: the source is attached only when the section is near the screen, and the clip is paused when it leaves.
          At most the visible ones are decoded, so scrolling stays smooth. */
       var vids = document.querySelectorAll('video.hx-bgvideo');
+      /* Phones can refuse to autoplay (Data Saver, battery saver). The clip is then started by the first touch / scroll. */
+      var waiting = [];
+      function inView(el) { var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < (window.innerHeight || 800); }
+      function tryPlay(v) {
+        v.muted = true;
+        var p = v.play();
+        if (p && p.catch) { p.catch(function () { if (waiting.indexOf(v) < 0) { waiting.push(v); } }); }
+      }
       function startVideo(v) {
-        /* Videos now play on phones and tablets too (the clips are small, about 0.3-1.7 MB).
-           Only visitors who switched on the browser's Data Saver keep the light poster image. */
-        if (navigator.connection && navigator.connection.saveData) { return; }
+        /* Only a visitor on a very slow (2G) connection with Data Saver keeps the light poster image. */
+        var c = navigator.connection;
+        if (c && c.saveData && /(^|-)2g$/.test(c.effectiveType || '')) { return; }
         if (!v.dataset.loaded) {
           var u = v.getAttribute('data-src');
           var um = v.getAttribute('data-src-m');
           if (um && window.matchMedia && window.matchMedia('(max-width: 820px) and (orientation: portrait)').matches) { u = um; }
           if (u) { var so = document.createElement('source'); so.src = u; so.type = 'video/mp4'; v.appendChild(so); v.load(); }
+          v.addEventListener('canplay', function () { if (v.paused && inView(v)) { tryPlay(v); } });
           v.dataset.loaded = '1';
         }
-        v.muted = true; var p = v.play(); if (p && p.catch) { p.catch(function () {}); }
+        tryPlay(v);
       }
+      ['touchstart', 'pointerdown', 'click', 'keydown', 'scroll'].forEach(function (ev) {
+        window.addEventListener(ev, function () {
+          if (!waiting.length) { return; }
+          waiting.splice(0).forEach(function (v) { if (inView(v)) { tryPlay(v); } });
+        }, { passive: true });
+      });
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (es) {
           es.forEach(function (e) { if (e.isIntersecting) { startVideo(e.target); } else { e.target.pause(); } });
