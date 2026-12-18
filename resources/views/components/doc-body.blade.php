@@ -28,6 +28,7 @@
     .hopn-doc-sec ul > li { position:relative; padding:16px 18px 16px 44px; border:1px solid var(--d-line); background:var(--d-card); border-radius:12px; }
     .hopn-doc-sec ul > li::before { content:""; position:absolute; left:18px; top:23px; width:10px; height:10px; border-radius:50%; background:var(--d-accent); box-shadow:0 0 0 4px var(--d-tint); }
     .hopn-doc-sec ol:not(:first-child), .hopn-doc-sec ul:not(:first-child) { margin-top:16px; }
+    .hopn-doc-sec ul + p, .hopn-doc-sec ol + p { margin-top:18px; }
 
     html[dir="rtl"] .hopn-doc-sec[data-kind="steps"] ol > li, .hopn-doc[dir="rtl"] .hopn-doc-sec[data-kind="steps"] ol > li { padding:20px 70px 20px 22px; }
     .hopn-doc[dir="rtl"] .hopn-doc-sec[data-kind="steps"] ol > li::before { left:auto; right:20px; }

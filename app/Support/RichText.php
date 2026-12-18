@@ -36,16 +36,25 @@ class RichText
     /** Section titles that admins often type as a plain line, without the "## " in front. */
     private const PLAIN_HEADINGS = [
         'what we offer', 'our approach', 'our process', 'how we work', 'what you get', 'who we work with',
+        'what it includes', 'key features', 'features', 'highlights', 'benefits', 'use cases', 'how it works',
+        'services you can enquire about', 'how to apply', 'what happens next',
         'was wir anbieten', 'unser angebot', 'unser ansatz', 'unsere vorgehensweise',
         'ما نقدمه', 'ماذا نقدم', 'نهجنا', 'منهجنا',
     ];
 
-    /** Headings whose following lines are a list, one item per line. */
-    private const LIST_HEADINGS = ['what we offer', 'what you get', 'was wir anbieten', 'unser angebot', 'ما نقدمه', 'ماذا نقدم'];
+    /** Headings whose following lines are a bullet list, one item per line. */
+    private const LIST_HEADINGS = [
+        'what we offer', 'what you get', 'what it includes', 'key features', 'features', 'highlights', 'benefits', 'use cases',
+        'services you can enquire about', 'was wir anbieten', 'unser angebot', 'ما نقدمه', 'ماذا نقدم',
+    ];
+
+    /** Headings whose following lines are numbered steps. */
+    private const STEP_HEADINGS = ['how to apply', 'how it works'];
 
     /**
      * Add the missing Markdown to plain text: known heading lines become "## Heading" and the lines
-     * under a list heading become bullets. Text that already has "##" headings or is HTML is not touched.
+     * under a list or steps heading become bullets or numbers. A blank line after the items ends the list.
+     * Text that already has "##" headings or is HTML is not touched.
      */
     private static function addPlainHeadings(string $markdown): string
     {
@@ -54,19 +63,25 @@ class RichText
         }
 
         $out = [];
-        $inList = false;
+        $mode = null;   // null | 'list' | 'steps'
+        $count = 0;     // items written under the current heading
         foreach (explode("\n", $markdown) as $line) {
             $text = trim($line);
-            $key = mb_strtolower(rtrim(trim($text, '*'), ': '));
+            $title = rtrim(trim($text, '*'), ': ?');
+            $key = mb_strtolower($title);
 
             if (in_array($key, self::PLAIN_HEADINGS, true)) {
                 array_push($out, '', '## ' . rtrim(trim($text, '*'), ': '), '');
-                $inList = in_array($key, self::LIST_HEADINGS, true);
+                $mode = in_array($key, self::STEP_HEADINGS, true) ? 'steps' : (in_array($key, self::LIST_HEADINGS, true) ? 'list' : null);
+                $count = 0;
                 continue;
             }
 
-            if ($inList && $text !== '' && ! preg_match('/^([-*+]|\d+[.)])\s/', $text)) {
-                $line = '- ' . preg_replace('/^[•·●]\s*/u', '', $text);
+            if ($mode !== null && $text === '' && $count > 0) {
+                $mode = null; // a blank line after the items: what follows is normal text
+            } elseif ($mode !== null && $text !== '' && ! preg_match('/^([-*+]|\d+[.)])\s/', $text)) {
+                $count++;
+                $line = ($mode === 'steps' ? $count . '. ' : '- ') . preg_replace('/^[•·●]\s*/u', '', $text);
             }
             $out[] = $line;
         }
@@ -90,6 +105,11 @@ class RichText
         }
 
         $markdown = self::addPlainHeadings($markdown);
+
+        // Only "###" headings used: treat them as section headings, so lists under them get styled too.
+        if (! preg_match('/^##\s/m', $markdown)) {
+            $markdown = preg_replace('/^###(?=\s)/m', '##', $markdown);
+        }
 
         $parts = preg_split('/^##\s+(.+?)\s*$/m', $markdown, -1, PREG_SPLIT_DELIM_CAPTURE);
 

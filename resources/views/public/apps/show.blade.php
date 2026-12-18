@@ -42,9 +42,11 @@
     </section>
 
     @if($description)
-    <section style="background:#030712; padding:0 0 100px;">
-        <div class="container-shell" style="max-width:1000px; margin:0 auto;" @if($lang === 'ar') dir="rtl" @endif>
-            <x-doc-body :body="$description" />
+    <section class="hopn-app-body" style="background:#030712; padding:64px 0 100px;">
+        <div class="container-shell" @if($lang === 'ar') dir="rtl" @endif>
+            <div style="max-width:1000px;">
+                <x-doc-body :body="$description" />
+            </div>
         </div>
     </section>
     @endif
