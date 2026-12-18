@@ -22,9 +22,9 @@
                 @endif
             </h1>
             <p style="font-size:clamp(15px,2vw,18px); color:#CBD5E1; max-width:600px; margin:0 auto; line-height:1.7;">
-                @if($lang === 'de' && $domain->description_de) {{ $domain->description_de }}
-                @elseif($lang === 'ar' && $domain->description_ar) {{ $domain->description_ar }}
-                @else {{ $domain->description }}
+                @if($lang === 'de' && $domain->description_de) {{ \App\Support\RichText::inlineBold($domain->description_de) }}
+                @elseif($lang === 'ar' && $domain->description_ar) {{ \App\Support\RichText::inlineBold($domain->description_ar) }}
+                @else {{ \App\Support\RichText::inlineBold($domain->description) }}
                 @endif
             </p>
         </div>

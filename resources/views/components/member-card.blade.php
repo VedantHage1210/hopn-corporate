@@ -16,7 +16,7 @@
     @endif
     <h3 class="hopn-person-name">{{ $member->name }}</h3>
     @if($role)<p class="hopn-person-role">{{ $role }}</p>@endif
-    @if($bio)<p class="hopn-person-bio">{{ $bio }}</p>@endif
+    @if($bio)<div class="hopn-person-bio"><x-doc-body variant="stack" :body="$bio" /></div>@endif
     @if($member->linkedin)
     <a class="hopn-person-link" href="{{ $member->linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $member->name }} on LinkedIn">LinkedIn →</a>
     @endif

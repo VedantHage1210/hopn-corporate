@@ -22,9 +22,9 @@
             </h1>
             @if($program->summary_en)
             <p style="font-size:clamp(15px,2vw,18px); color:#CBD5E1; max-width:640px; line-height:1.7; margin-bottom:32px;">
-                @if($lang === 'de' && $program->summary_de) {{ $program->summary_de }}
-                @elseif($lang === 'ar' && $program->summary_ar) {{ $program->summary_ar }}
-                @else {{ $program->summary_en }}
+                @if($lang === 'de' && $program->summary_de) {{ \App\Support\RichText::inlineBold($program->summary_de) }}
+                @elseif($lang === 'ar' && $program->summary_ar) {{ \App\Support\RichText::inlineBold($program->summary_ar) }}
+                @else {{ \App\Support\RichText::inlineBold($program->summary_en) }}
                 @endif
             </p>
             @endif
@@ -53,9 +53,9 @@
                         @if($lang === 'ar') الجمهور المستهدف @elseif($lang === 'de') Zielgruppe @else Target Audience @endif
                     </h3>
                     <p style="font-size:14px; color:#CBD5E1; line-height:1.7;">
-                        @if($lang === 'de' && $program->audience_de) {{ $program->audience_de }}
-                        @elseif($lang === 'ar' && $program->audience_ar) {{ $program->audience_ar }}
-                        @else {{ $program->audience_en }}
+                        @if($lang === 'de' && $program->audience_de) {{ \App\Support\RichText::inlineBold($program->audience_de) }}
+                        @elseif($lang === 'ar' && $program->audience_ar) {{ \App\Support\RichText::inlineBold($program->audience_ar) }}
+                        @else {{ \App\Support\RichText::inlineBold($program->audience_en) }}
                         @endif
                     </p>
                 </div>

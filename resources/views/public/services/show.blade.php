@@ -31,9 +31,9 @@
             </h1>
             @if($service->summary)
             <p style="font-size:clamp(15px,2vw,18px); color:#CBD5E1; max-width:640px; line-height:1.7;">
-                @if($lang === 'de' && $service->summary_de) {{ $service->summary_de }}
-                @elseif($lang === 'ar' && $service->summary_ar) {{ $service->summary_ar }}
-                @else {{ $service->summary }}
+                @if($lang === 'de' && $service->summary_de) {{ \App\Support\RichText::inlineBold($service->summary_de) }}
+                @elseif($lang === 'ar' && $service->summary_ar) {{ \App\Support\RichText::inlineBold($service->summary_ar) }}
+                @else {{ \App\Support\RichText::inlineBold($service->summary) }}
                 @endif
             </p>
             @endif

@@ -55,9 +55,9 @@
             @if(!empty($product->tagline_en))
             <div style="display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(143,184,204,0.35); background:rgba(143,184,204,0.1); border-radius:999px; padding:4px 14px; margin-bottom:20px; margin-left:12px;">
                 <span style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#8FB8CC;">
-                    @if($lang === 'de' && !empty($product->tagline_de)) {{ $product->tagline_de }}
-                    @elseif($lang === 'ar' && !empty($product->tagline_ar)) {{ $product->tagline_ar }}
-                    @else {{ $product->tagline_en }}
+                    @if($lang === 'de' && !empty($product->tagline_de)) {{ \App\Support\RichText::inlineBold($product->tagline_de) }}
+                    @elseif($lang === 'ar' && !empty($product->tagline_ar)) {{ \App\Support\RichText::inlineBold($product->tagline_ar) }}
+                    @else {{ \App\Support\RichText::inlineBold($product->tagline_en) }}
                     @endif
                 </span>
             </div>
@@ -70,9 +70,9 @@
             </h1>
             @if(!empty($product->summary_en))
             <p style="font-size:clamp(15px,2vw,18px); color:#CBD5E1; max-width:640px; line-height:1.7; margin-bottom:32px;">
-                @if($lang === 'de' && !empty($product->summary_de)) {{ $product->summary_de }}
-                @elseif($lang === 'ar' && !empty($product->summary_ar)) {{ $product->summary_ar }}
-                @else {{ $product->summary_en }}
+                @if($lang === 'de' && !empty($product->summary_de)) {{ \App\Support\RichText::inlineBold($product->summary_de) }}
+                @elseif($lang === 'ar' && !empty($product->summary_ar)) {{ \App\Support\RichText::inlineBold($product->summary_ar) }}
+                @else {{ \App\Support\RichText::inlineBold($product->summary_en) }}
                 @endif
             </p>
             @endif

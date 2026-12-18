@@ -119,7 +119,7 @@
                 <span>{{ $title }}</span>
             </nav>
             <h1>{{ $title }}</h1>
-            @if(!empty($excerpt))<p class="hopn-cms-lead">{{ $excerpt }}</p>@endif
+            @if(!empty($excerpt))<p class="hopn-cms-lead">{{ \App\Support\RichText::inlineBold($excerpt) }}</p>@endif
             @if($externalUrl)
             <a class="hopn-cms-btn" href="{{ $externalUrl }}" target="_blank" rel="noopener noreferrer">
                 {{ $t('Visit website', 'Website besuchen', 'زيارة الموقع') }}

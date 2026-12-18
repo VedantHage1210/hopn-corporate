@@ -33,6 +33,15 @@ class RichText
         return (string) $converter->convert($markdown);
     }
 
+    /** Short plain text (like a summary) where **word** means bold. Everything else is escaped. */
+    public static function inlineBold(?string $text): \Illuminate\Support\HtmlString
+    {
+        $safe = e((string) $text);
+        $safe = preg_replace('/\*\*\s*(.+?)\s*\*\*/su', '<strong>$1</strong>', $safe);
+
+        return new \Illuminate\Support\HtmlString($safe);
+    }
+
     /** Section titles that admins often type as a plain line, without the "## " in front. */
     private const PLAIN_HEADINGS = [
         'what we offer', 'our approach', 'our process', 'how we work', 'what you get', 'who we work with',

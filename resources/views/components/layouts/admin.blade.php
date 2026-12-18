@@ -169,5 +169,6 @@
             document.querySelectorAll('aside a').forEach(link => { link.addEventListener('click', function() { appContainer.classList.remove('sidebar-open'); }); });
         });
     </script>
+    <script src="{{ asset('js/admin-format-toolbar.js') }}?v={{ @filemtime(public_path('js/admin-format-toolbar.js')) }}"></script>
 </body>
 </html>

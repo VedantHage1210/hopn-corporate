@@ -17,7 +17,7 @@
     <div class="container-shell" style="max-width:900px; margin:0 auto;">
         <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:#8FB8CC;">{{ $workshop->category ?? 'Workshop' }} · {{ str_replace('_',' ',$workshop->format) }}</span>
         <h1 style="font-size:clamp(32px,5vw,52px); font-weight:900; color:white; line-height:1.1; margin:16px 0 20px;">{{ $title }}</h1>
-        <p style="font-size:18px; color:#CBD5E1; line-height:1.7; max-width:700px;">{{ $summary }}</p>
+        <p style="font-size:18px; color:#CBD5E1; line-height:1.7; max-width:700px;">{{ \App\Support\RichText::inlineBold($summary) }}</p>
 
         <div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:32px;">
             <a href="{{ route('workshops.book', ['lang'=>$lang, 'slug'=>$workshop->slug]) }}" class="hopn-lift-btn"

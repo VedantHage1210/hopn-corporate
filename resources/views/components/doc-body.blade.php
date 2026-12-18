@@ -10,6 +10,10 @@
     .hopn-doc a { color:var(--d-accent) !important; text-decoration:underline; text-underline-offset:3px; }
     .hopn-doc strong { color:var(--d-ink); font-weight:700; }
     .hopn-doc p { margin:0 0 14px; }
+    .hopn-doc ul { list-style:disc; margin:0 0 14px; padding-inline-start:1.4em; }
+    .hopn-doc ol { list-style:decimal; margin:0 0 14px; padding-inline-start:1.5em; }
+    .hopn-doc li { margin:0 0 6px; }
+    .hopn-doc-sec li { margin:0; }
     .hopn-doc p:last-child { margin-bottom:0; }
     .hopn-doc-lead { font-size:clamp(18px,2vw,21px); line-height:1.65; color:var(--d-ink); padding-bottom:40px; border-bottom:1px solid var(--d-line); }
     .hopn-doc-sec { display:grid; grid-template-columns:minmax(180px,.34fr) minmax(0,1fr); gap:20px 56px; padding:40px 0; border-bottom:1px solid var(--d-line); }
